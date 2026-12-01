@@ -5,6 +5,8 @@ import java.util.List;
 
 public class BookViewModel {
     private final List<BookViewModelListener> listeners = new ArrayList<>();
+    public static final String VIEW_NAME = "Book";
+
     private BookViewState state = new BookViewState();
 
     public BookViewState getState() {
@@ -28,7 +30,7 @@ public class BookViewModel {
      */
     public void notifyStateChanged() {
         for (BookViewModelListener listener : listeners) {
-            listener.shelvedBookChanged();
+            listener.bookChanged();
         }
     }
 
@@ -37,7 +39,7 @@ public class BookViewModel {
             String title,
             String author,
             String isbn,
-            String publicationYear,
+            Integer publicationYear,
             Integer coverID) {
 
         state.setOpenLibraryID(openLibraryID);
@@ -45,7 +47,7 @@ public class BookViewModel {
         state.setAuthor(author);
         state.setIsbn(isbn);
         state.setPublicationYear(publicationYear);
-        state.setCoverID(coverID);
+        state.setCoverId(coverID);
 
         notifyStateChanged();
     }
