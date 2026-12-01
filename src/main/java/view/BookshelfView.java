@@ -421,7 +421,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
                 @Override
                 protected BufferedImage doInBackground() throws Exception {
                     final URLConnection connection = URI.create(
-                                    "https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg")
+                                    "https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg?default=false")
                             .toURL().openConnection();
                     connection.setConnectTimeout(COVER_TIMEOUT_MS);
                     connection.setReadTimeout(COVER_TIMEOUT_MS);
@@ -454,6 +454,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
         CoverPanel(Image image) {
             this.image = image;
+            setOpaque(false);
         }
 
         @Override
