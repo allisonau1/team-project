@@ -1,5 +1,6 @@
 package view;
 
+import interface_adapter.rate_review.ShelvedBookViewModel;
 import interface_adapter.search.SearchController;
 import interface_adapter.sort_bookshelf.SortBookshelfController;
 import interface_adapter.sort_bookshelf.SortBookshelfState;
@@ -419,6 +420,8 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
                     if (onBookSelected != null) {
                         onBookSelected.accept(openLibraryId);
                     }
+                    viewManagerModel.setState(ShelvedBookViewModel.VIEW_NAME);
+                    viewManagerModel.notifyViewChanged();
                 }
             });
         }
