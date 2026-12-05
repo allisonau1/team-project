@@ -1,0 +1,62 @@
+@startuml 1-search
+title Use Case: Search for a Book
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class SearchView <<uc>>
+}
+package "Interface Adapters" #E4F8E1 {
+  class SearchViewModel <<uc>>
+  class SearchController <<uc>>
+  class SearchPresenter <<uc>>
+  class SearchState <<uc>>
+}
+package "Application Business Rules" #FBE4E9 {
+  class SearchInputData
+  class SearchOutputData
+  interface SearchInputBoundary
+  class SearchInteractor <<uc>>
+  interface SearchOutputBoundary
+  interface SearchDataAccessInterface
+  interface SaveMemoryDataAccessInterface
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class ApiSearchDataAccessObject
+  class InMemoryBookDataAccessObject
+}
+SearchView --> SearchViewModel
+SearchView --> SearchController
+SearchViewModel *-- SearchState
+SearchPresenter --> SearchViewModel
+SearchController --> SearchInputBoundary
+SearchController ..> SearchInputData
+SearchInteractor ..|> SearchInputBoundary
+SearchInteractor --> SearchInputData
+SearchInteractor --> SearchOutputBoundary
+SearchInteractor ..> SearchOutputData
+SearchPresenter ..|> SearchOutputBoundary
+SearchPresenter ..> SearchOutputData
+SearchInteractor --> SearchDataAccessInterface
+SearchInteractor --> SaveMemoryDataAccessInterface
+SearchInteractor ..> Book
+ApiSearchDataAccessObject ..|> SearchDataAccessInterface
+ApiSearchDataAccessObject --> Book
+InMemoryBookDataAccessObject ..|> SaveMemoryDataAccessInterface
+InMemoryBookDataAccessObject --> Book
+@enduml

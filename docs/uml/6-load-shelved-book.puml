@@ -1,0 +1,60 @@
+@startuml 6-load-shelved-book
+title Use Case: Load Shelved Book Details
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class BookshelfView <<uc>>
+  class ShelvedBookView <<uc>>
+}
+package "Interface Adapters" #E4F8E1 {
+  class ShelvedBookViewModel <<uc>>
+  class LoadShelvedBookController <<uc>>
+  class LoadShelvedBookPresenter <<uc>>
+  class ShelvedBookState <<uc>>
+}
+package "Application Business Rules" #FBE4E9 {
+  class LoadShelvedBookInputData
+  class LoadShelvedBookOutputData
+  interface LoadShelvedBookInputBoundary
+  class LoadShelvedBookInteractor <<uc>>
+  interface LoadShelvedBookOutputBoundary
+  interface LoadShelvedBookDataAccessInterface
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+  class Review
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class FileBookshelfDataAccessObject
+}
+ShelvedBookView --> ShelvedBookViewModel
+BookshelfView --> LoadShelvedBookController
+ShelvedBookViewModel *-- ShelvedBookState
+LoadShelvedBookPresenter --> ShelvedBookViewModel
+LoadShelvedBookController --> LoadShelvedBookInputBoundary
+LoadShelvedBookController ..> LoadShelvedBookInputData
+LoadShelvedBookInteractor ..|> LoadShelvedBookInputBoundary
+LoadShelvedBookInteractor --> LoadShelvedBookInputData
+LoadShelvedBookInteractor --> LoadShelvedBookOutputBoundary
+LoadShelvedBookInteractor ..> LoadShelvedBookOutputData
+LoadShelvedBookPresenter ..|> LoadShelvedBookOutputBoundary
+LoadShelvedBookPresenter ..> LoadShelvedBookOutputData
+LoadShelvedBookInteractor --> LoadShelvedBookDataAccessInterface
+LoadShelvedBookInteractor ..> Book
+FileBookshelfDataAccessObject ..|> LoadShelvedBookDataAccessInterface
+FileBookshelfDataAccessObject --> Book
+Book --> Review
+@enduml

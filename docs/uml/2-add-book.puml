@@ -1,0 +1,64 @@
+@startuml 2-add-book
+title Use Case: Add Book to Bookshelf
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class BookDetailsView <<uc>>
+}
+package "Interface Adapters" #E4F8E1 {
+  class AddBookViewModel <<uc>>
+  class AddBookController <<uc>>
+  class AddBookPresenter <<uc>>
+  class AddBookState <<uc>>
+}
+package "Application Business Rules" #FBE4E9 {
+  class AddBookInputData
+  class AddBookOutputData
+  interface AddBookInputBoundary
+  class AddBookInteractor <<uc>>
+  interface AddBookOutputBoundary
+  interface BookSearchDataAccessInterface
+  interface BookshelfDataAccessInterface
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+  class Bookshelf
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class InMemoryBookDataAccessObject
+  class FileBookshelfDataAccessObject
+}
+BookDetailsView --> AddBookViewModel
+BookDetailsView --> AddBookController
+AddBookViewModel *-- AddBookState
+AddBookPresenter --> AddBookViewModel
+AddBookController --> AddBookInputBoundary
+AddBookController ..> AddBookInputData
+AddBookInteractor ..|> AddBookInputBoundary
+AddBookInteractor --> AddBookInputData
+AddBookInteractor --> AddBookOutputBoundary
+AddBookInteractor ..> AddBookOutputData
+AddBookPresenter ..|> AddBookOutputBoundary
+AddBookPresenter ..> AddBookOutputData
+AddBookInteractor --> BookSearchDataAccessInterface
+AddBookInteractor --> BookshelfDataAccessInterface
+AddBookInteractor ..> Book
+InMemoryBookDataAccessObject ..|> BookSearchDataAccessInterface
+InMemoryBookDataAccessObject --> Book
+FileBookshelfDataAccessObject ..|> BookshelfDataAccessInterface
+FileBookshelfDataAccessObject --> Book
+Bookshelf o-- Book
+@enduml

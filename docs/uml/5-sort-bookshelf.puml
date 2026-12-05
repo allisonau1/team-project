@@ -1,0 +1,73 @@
+@startuml 5-sort-bookshelf
+title Use Case: Sort Bookshelf
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class BookshelfView <<uc>>
+}
+package "Interface Adapters" #E4F8E1 {
+  class SortBookshelfViewModel <<uc>>
+  class SortBookshelfController <<uc>>
+  class SortBookshelfPresenter <<uc>>
+  class SortBookshelfState <<uc>>
+}
+package "Application Business Rules" #FBE4E9 {
+  class SortBookshelfInputData
+  class SortBookshelfOutputData
+  interface SortBookshelfInputBoundary
+  class SortBookshelfInteractor <<uc>>
+  interface SortBookshelfOutputBoundary
+  interface SortBookshelfDataAccessInterface
+  enum SortOption
+  interface "Comparator<Book>" as Comparator
+  class TitleComparator
+  class AuthorComparator
+  class RatingComparator
+  class DateAddedComparator
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+  class Bookshelf
+  class Review
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class FileBookshelfDataAccessObject
+}
+BookshelfView --> SortBookshelfViewModel
+BookshelfView --> SortBookshelfController
+SortBookshelfViewModel *-- SortBookshelfState
+SortBookshelfPresenter --> SortBookshelfViewModel
+SortBookshelfController --> SortBookshelfInputBoundary
+SortBookshelfController ..> SortBookshelfInputData
+SortBookshelfInteractor ..|> SortBookshelfInputBoundary
+SortBookshelfInteractor --> SortBookshelfInputData
+SortBookshelfInteractor --> SortBookshelfOutputBoundary
+SortBookshelfInteractor ..> SortBookshelfOutputData
+SortBookshelfPresenter ..|> SortBookshelfOutputBoundary
+SortBookshelfPresenter ..> SortBookshelfOutputData
+SortBookshelfInteractor --> SortBookshelfDataAccessInterface
+SortBookshelfInteractor ..> Book
+FileBookshelfDataAccessObject ..|> SortBookshelfDataAccessInterface
+FileBookshelfDataAccessObject --> Book
+Bookshelf o-- Book
+Book --> Review
+SortBookshelfInputData --> SortOption
+SortBookshelfInteractor ..> Comparator
+TitleComparator ..|> Comparator
+AuthorComparator ..|> Comparator
+RatingComparator ..|> Comparator
+DateAddedComparator ..|> Comparator
+@enduml
