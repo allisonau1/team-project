@@ -63,11 +63,11 @@ public class AppBuilder {
 
     // DAO version using local file storage for the user's bookshelf
     final FileBookshelfDataAccessObject bookDataAccessObject =
-            new FileBookshelfDataAccessObject("books.csv");
+            new FileBookshelfDataAccessObject("books.csv", bookFactory);
 
     // DAO used to look up books (e.g. via an external API) for the search use case
     final ApiSearchDataAccessObject searchDataAccessObject =
-            new ApiSearchDataAccessObject();
+            new ApiSearchDataAccessObject(bookFactory);
 
     final InMemoryBookDataAccessObject inMemoryBookDataAccessObject =
             new InMemoryBookDataAccessObject();
