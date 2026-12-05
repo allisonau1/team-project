@@ -16,11 +16,9 @@
 
 BookShelf is a personal book-tracking and library management application that allows users to discover, review, and organize books they have read.
 
-Using the Open Library API, users can search for books by title and view information about different books, including their title, author, publication year, and cover image. Users can select books to add to their personal bookshelf, assign ratings, and write reviews or comments to record their reading experiences.
+Using the Open Library API, users can search for books to display a page with the title, author, isbn, coverId, and publication date. Users can select books to add to their personal bookshelf, assign ratings, and write reviews or comments to record their reading experiences.
 
-The application provides a visual representation of the user's bookshelf, allowing them to browse their collection and sort books by different attributes such as title, author, rating, and date added. Users can also manually rearrange the order of books to personalize their bookshelf.
-
-The goal of BookShelf is to provide users with an interactive and customizable space to document and organize their reading experiences.
+The application provides a visual representation of the user's bookshelf, allowing them to browse their collection and sort books by different attributes such as title, author, rating, and date added. The goal of BookShelf is to provide users with an interactive and customizable space to document and organize their reading experiences.
 
 ---
 
@@ -35,10 +33,7 @@ As a user, I want to search for books by title and view their details so that I 
 As a user, I want to rate books and write reviews or comments so that I can record and reflect on my reading experiences.
 
 ### User Story 3: Add Book to Shelf
-As a user, I want to add books to my personal bookshelf so that I can maintain a collection of books I have read.
-
-### User Story 4: Delete Book from Shelf
-As a user, I want to delete books from my shelf as a way of managing what I own.
+As a user, I want to add books or remove books to my personal bookshelf so that I can manage the books that I own.
 
 ### User Story 5: View and Organize Bookshelf
 
@@ -70,11 +65,17 @@ As a user, I want to view my personal bookshelf in a visual layout and sort my b
 - Takes information from API, rating, review, and date added.
 - Book is displayed on bookshelf.
 
-### Use Case 4: Delete Book
+### Use Case 4: Remove Book
 - User selects a book they want to remove.
 - User chooses the remove option.
 - System removes the selected book from their bookshelf.
 - User cannot remove book that was not on shelf previously.
+
+### Use Case 5: Load Book Information
+
+- User can select a book on the shelf.
+- System loads information from the bookshelf file.
+- Book details are displayed.
 
 ### Use Case 5: View and Organize Bookshelf
 
@@ -99,17 +100,16 @@ The MVP will focus on implementing the essential functionality needed for users 
 | Team Member | MVP Use Case |
 |-------------|--------------|
 | Lanqing | Search for books using the Open Library API |
-| Lanqing| View book details and retrieve book cover images |
+| Allison | View book details and retrieve book cover images |
 | Allison | Add books to the personal bookshelf |
 | Wineta | Remove books from the personal bookshelf|
+| Wineta | Load shelved book information |
 | Evana | Rate and review books |
 | Annie | Display the bookshelf and implement sorting by title, author, and rating |
 | Wineta | Manage bookshelf data and integrate the application's functionality |
 
 **Post-MVP Features:**
-- Sorting by date added.
 - Custom bookshelf ordering through drag-and-drop functionality.
-- Additional visual bookshelf customization.
 
 ---
 
@@ -125,15 +125,9 @@ The MVP will focus on implementing the essential functionality needed for users 
 - Open Library ID
 - Date Added
 
-### User
-- User ID
-- Personal Bookshelf (collection of books)
-
 ### Review
-- Review ID
-- Book ID
+- Review
 - Rating
-- Comment
 
 ---
 
@@ -163,12 +157,6 @@ The Open Library API will be used to search for books and retrieve relevant book
 ### Sequence Diagrams
 
 (To be added)
-
----
-
-## How to Run
-
-(To be added once the development environment, dependencies, and setup instructions have been finalized.)
 
 ---
 
