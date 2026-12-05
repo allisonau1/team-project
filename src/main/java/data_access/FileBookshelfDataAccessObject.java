@@ -9,6 +9,7 @@ import use_case.add_book.BookshelfDataAccessInterface;
 import use_case.rate_review.RateReviewDataAccessInterface;
 import use_case.remove_book.RemoveBookDataAccessInterface;
 import use_case.sort_bookshelf.SortBookshelfDataAccessInterface;
+import use_case.load_shelved_book.LoadShelvedBookDataAccessInterface;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -27,7 +28,7 @@ import java.time.LocalDateTime;
  */
 public class FileBookshelfDataAccessObject
         implements BookshelfDataAccessInterface, RemoveBookDataAccessInterface,
-        SortBookshelfDataAccessInterface, RateReviewDataAccessInterface {
+        SortBookshelfDataAccessInterface, RateReviewDataAccessInterface, LoadShelvedBookDataAccessInterface {
     private static final String OPEN_LIBRARY_ID = "openLibraryId";
     private static final String TITLE = "title";
     private static final String AUTHOR = "author";

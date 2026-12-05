@@ -15,6 +15,7 @@ public class Main {
                 .addRemoveBookUseCase()
                 .addSearchUseCase()
                 .addRateReviewUseCase()
+                .addLoadShelvedBookUseCase()
                 .addSortBookshelfUseCase()
                 .build();
 
