@@ -1,6 +1,7 @@
 package data_access;
 
 import entity.Book;
+import entity.BookFactory;
 import okhttp3.HttpUrl;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -18,9 +19,18 @@ import java.util.List;
  */
 public class ApiSearchDataAccessObject implements SearchDataAccessInterface {
     private final OkHttpClient client = new OkHttpClient();
+    private final BookFactory bookFactory;
+
+    /**
+     * Constructs this DAO.
+     * @param bookFactory the factory used to create books from search results
+     */
+    public ApiSearchDataAccessObject(BookFactory bookFactory) {
+        this.bookFactory = bookFactory;
+    }
 
     public static void main(String[] args) {
-        ApiSearchDataAccessObject dao = new ApiSearchDataAccessObject();
+        ApiSearchDataAccessObject dao = new ApiSearchDataAccessObject(new BookFactory());
         dao.search("Harry Potter");
     }
 
@@ -78,7 +88,7 @@ public class ApiSearchDataAccessObject implements SearchDataAccessInterface {
             Integer coverId = doc.isNull("cover_i")
                     ? null : doc.getInt("cover_i");
 
-            books.add(new Book(
+            books.add(bookFactory.create(
                     doc.getString("key"),
                     doc.getString("title"),
                     author,
