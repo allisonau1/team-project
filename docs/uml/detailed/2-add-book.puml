@@ -1,0 +1,145 @@
+@startuml add-book
+title Use Case: Add Book to Bookshelf
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package view {
+  class BookDetailsView {
+    - viewModel : BookViewModel
+    - addBookViewModel : AddBookViewModel
+    - viewManagerModel : ViewManagerModel
+    - addBookController : AddBookController
+    + setAddBookController(c : AddBookController) : void
+    + bookChanged() : void
+    + addBookStateChanged() : void
+  }
+}
+
+package interface_adapter {
+  class BookViewModel {
+    + {static} VIEW_NAME : String = "Book"
+    - state : BookViewState
+    + getState() : BookViewState
+    + setSelectedBook(id, title, author, isbn, year, coverID) : void
+    + notifyStateChanged() : void
+  }
+  class BookViewState {
+    - openLibraryID : String
+    - title : String
+    - author : String
+    - isbn : String
+    - publicationYear : Integer
+    - coverId : Integer
+  }
+  class AddBookController {
+    - addBookInteractor : AddBookInputBoundary
+    + execute(openLibraryId : String) : void
+  }
+  class AddBookPresenter {
+    - addBookViewModel : AddBookViewModel
+    + prepareSuccessView(data : AddBookOutputData) : void
+    + prepareFailView(errorMessage : String) : void
+  }
+  class AddBookViewModel {
+    - state : AddBookState
+    + getState() : AddBookState
+    + setResult(message : String, successful : boolean) : void
+    + addListener(l : AddBookViewModelListener) : void
+    + notifyStateChanged() : void
+  }
+  class AddBookState {
+    - message : String
+    - successful : boolean
+  }
+  interface AddBookViewModelListener {
+    + addBookStateChanged() : void
+  }
+  interface BookViewModelListener {
+    + bookChanged() : void
+  }
+}
+
+package use_case.add_book {
+  interface AddBookInputBoundary {
+    + execute(inputData : AddBookInputData) : void
+  }
+  class AddBookInputData {
+    - openLibraryID : String
+    + getOpenLibraryID() : String
+  }
+  class AddBookInteractor {
+    - bookshelfDataAccessObject : BookshelfDataAccessInterface
+    - bookSearchDataAccessObject : BookSearchDataAccessInterface
+    - addBookPresenter : AddBookOutputBoundary
+    + execute(inputData : AddBookInputData) : void
+  }
+  interface AddBookOutputBoundary {
+    + prepareSuccessView(data : AddBookOutputData) : void
+    + prepareFailView(errorMessage : String) : void
+  }
+  class AddBookOutputData {
+    - title : String
+    - author : String
+    + getTitle() : String
+    + getAuthor() : String
+  }
+  interface BookshelfDataAccessInterface {
+    + getBookshelf() : Bookshelf
+    + existsOnBookshelf(openLibraryId : String) : boolean
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+  interface BookSearchDataAccessInterface {
+    + getBook(openLibraryID : String) : Book
+  }
+}
+
+package data_access {
+  class FileBookshelfDataAccessObject {
+    - filePath : Path
+    - bookshelf : Bookshelf
+    + getBookshelf() : Bookshelf
+    + existsOnBookshelf(openLibraryId : String) : boolean
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+  class InMemoryBookDataAccessObject {
+    - books : Map<String, Book>
+    + getBook(openLibraryId : String) : Book
+  }
+}
+
+package entity {
+  class Bookshelf {
+    + addBook(book : Book) : void
+  }
+  class Book {
+    + setShelved(shelved : boolean) : void
+    + setDateAdded(date : LocalDateTime) : void
+  }
+}
+
+BookDetailsView --> AddBookController
+BookDetailsView --> BookViewModel
+BookDetailsView --> AddBookViewModel
+BookDetailsView ..|> BookViewModelListener
+BookDetailsView ..|> AddBookViewModelListener
+BookViewModel *-- BookViewState
+
+AddBookController --> AddBookInputBoundary
+AddBookController ..> AddBookInputData : creates
+AddBookInteractor ..|> AddBookInputBoundary
+AddBookInteractor --> AddBookOutputBoundary
+AddBookInteractor --> BookshelfDataAccessInterface
+AddBookInteractor --> BookSearchDataAccessInterface
+AddBookInteractor ..> AddBookOutputData : creates
+AddBookInteractor ..> Bookshelf
+AddBookInteractor ..> Book
+
+AddBookPresenter ..|> AddBookOutputBoundary
+AddBookPresenter --> AddBookViewModel
+AddBookViewModel *-- AddBookState
+AddBookViewModel o-- AddBookViewModelListener
+
+FileBookshelfDataAccessObject ..|> BookshelfDataAccessInterface
+InMemoryBookDataAccessObject ..|> BookSearchDataAccessInterface
+Bookshelf "1" o-- "*" Book
+@enduml

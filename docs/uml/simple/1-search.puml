@@ -1,0 +1,48 @@
+@startuml 1-search
+title Use Case: Search for a Book
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+class SearchView <<view>>
+class SearchController {
+  + execute(query : String) : void
+}
+interface SearchInputBoundary {
+  + execute(data : SearchInputData) : void
+}
+class SearchInputData
+class SearchInteractor {
+  + execute(data : SearchInputData) : void
+}
+interface SearchOutputBoundary {
+  + prepareSuccessView(data : SearchOutputData) : void
+  + prepareFailView(error : String) : void
+}
+class SearchOutputData
+class SearchPresenter
+class SearchViewModel
+interface SearchDataAccessInterface {
+  + search(query : String) : List<Book>
+}
+interface SaveMemoryDataAccessInterface {
+  + saveSearchResults(results : List<Book>) : void
+}
+class ApiSearchDataAccessObject
+class InMemoryBookDataAccessObject
+
+SearchView --> SearchController
+SearchController --> SearchInputBoundary
+SearchController ..> SearchInputData : creates
+SearchInteractor ..|> SearchInputBoundary
+SearchInteractor --> SearchOutputBoundary
+SearchInteractor ..> SearchOutputData : creates
+SearchPresenter ..|> SearchOutputBoundary
+SearchPresenter --> SearchViewModel
+SearchViewModel <-- SearchView : listens
+SearchInteractor --> SearchDataAccessInterface
+SearchInteractor --> SaveMemoryDataAccessInterface
+ApiSearchDataAccessObject ..|> SearchDataAccessInterface
+InMemoryBookDataAccessObject ..|> SaveMemoryDataAccessInterface
+@enduml

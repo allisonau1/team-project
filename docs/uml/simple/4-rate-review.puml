@@ -1,0 +1,45 @@
+@startuml 4-rate-review
+title Use Case: Rate and Review a Book
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+class ShelvedBookView <<view>>
+class RateReviewController {
+  + execute(openLibraryID : String, rating : Integer, review : String) : void
+}
+interface RateReviewInputBoundary {
+  + execute(data : RateReviewInputData) : void
+}
+class RateReviewInputData
+class RateReviewInteractor {
+  + execute(data : RateReviewInputData) : void
+}
+interface RateReviewOutputBoundary {
+  + prepareSuccessView(data : RateReviewOutputData) : void
+  + prepareFailView(error : String) : void
+}
+class RateReviewOutputData
+class RateReviewPresenter
+class ShelvedBookViewModel
+interface RateReviewDataAccessInterface {
+  + getBook(openLibraryID : String) : Book
+  + getBookshelf() : Bookshelf
+  + saveBookshelf(bookshelf : Bookshelf) : void
+}
+class FileBookshelfDataAccessObject
+
+ShelvedBookView --> RateReviewController
+RateReviewController --> RateReviewInputBoundary
+RateReviewController ..> RateReviewInputData : creates
+RateReviewInteractor ..|> RateReviewInputBoundary
+RateReviewInteractor --> RateReviewOutputBoundary
+RateReviewInteractor ..> RateReviewOutputData : creates
+RateReviewPresenter ..|> RateReviewOutputBoundary
+RateReviewPresenter --> ShelvedBookViewModel
+ShelvedBookViewModel <-- ShelvedBookView : listens
+RateReviewInteractor --> RateReviewDataAccessInterface
+FileBookshelfDataAccessObject ..|> RateReviewDataAccessInterface
+RateReviewInteractor ..> Review : creates
+@enduml

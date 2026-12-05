@@ -18,7 +18,7 @@ public class SortBookshelfState {
     private List<String> authors = new ArrayList<>();
     private List<Integer> coverIds = new ArrayList<>();
     private List<Integer> ratings = new ArrayList<>();
-    private SortOption sortOption = SortOption.CUSTOM;
+    private SortOption sortOption = SortOption.DATE_OLDEST_FIRST;
     private String error;
 
     /**

@@ -1,0 +1,94 @@
+@startuml 1-search
+title Use Case: Search for a Book
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package view {
+  class SearchView
+}
+package interface_adapter {
+  class SearchController {
+    + execute(query : String) : void
+  }
+  class SearchPresenter {
+    + prepareSuccessView(data : SearchOutputData) : void
+    + prepareFailView(error : String) : void
+  }
+  class SearchViewModel {
+    + getState() : SearchState
+    + setState(state : SearchState) : void
+    + notifyStateChanged() : void
+  }
+  class SearchState {
+    - titles : List<String>
+    - authors : List<String>
+    - coverIds : List<Integer>
+    - openLibraryIds : List<String>
+    - isbns : List<String>
+    - publicationYears : List<Integer>
+    - resultError : String
+  }
+}
+package use_case.search {
+  interface SearchInputBoundary {
+    + execute(data : SearchInputData) : void
+  }
+  class SearchInputData {
+    - query : String
+  }
+  class SearchInteractor {
+    + execute(data : SearchInputData) : void
+  }
+  interface SearchOutputBoundary {
+    + prepareSuccessView(data : SearchOutputData) : void
+    + prepareFailView(error : String) : void
+  }
+  class SearchOutputData {
+    - result : List<Map<String, Object>>
+  }
+  interface SearchDataAccessInterface {
+    + search(query : String) : List<Book>
+  }
+  interface SaveMemoryDataAccessInterface {
+    + getBook(openLibraryID : String) : Book
+    + saveSearchResults(results : List<Book>) : void
+  }
+}
+package data_access {
+  class ApiSearchDataAccessObject {
+    + search(query : String) : List<Book>
+  }
+  class InMemoryBookDataAccessObject {
+    + getBook(openLibraryId : String) : Book
+    + saveSearchResults(results : List<Book>) : void
+  }
+}
+package entity {
+  class Book {
+    - openLibraryId : String
+    - title : String
+    - author : String
+    - isbn : String
+    - publicationYear : Integer
+    - coverID : Integer
+  }
+}
+
+SearchView --> SearchController
+SearchView --> SearchViewModel
+SearchController --> SearchInputBoundary
+SearchController ..> SearchInputData : creates
+SearchInteractor ..|> SearchInputBoundary
+SearchInteractor --> SearchOutputBoundary
+SearchInteractor --> SearchDataAccessInterface
+SearchInteractor --> SaveMemoryDataAccessInterface
+SearchInteractor ..> SearchOutputData : creates
+SearchInteractor ..> Book
+SearchPresenter ..|> SearchOutputBoundary
+SearchPresenter --> SearchViewModel
+SearchViewModel *-- SearchState
+ApiSearchDataAccessObject ..|> SearchDataAccessInterface
+InMemoryBookDataAccessObject ..|> SaveMemoryDataAccessInterface
+ApiSearchDataAccessObject ..> Book : creates
+@enduml

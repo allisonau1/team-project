@@ -1,0 +1,135 @@
+@startuml rate-review
+title Use Case: Rate and Review a Book
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package view {
+  class ShelvedBookView {
+    - shelvedBookViewModel : ShelvedBookViewModel
+    - rateReviewController : RateReviewController
+    + setRateReviewController(c : RateReviewController) : void
+    + shelvedBookChanged() : void
+  }
+}
+
+package interface_adapter {
+  class RateReviewController {
+    - rateReviewInteractor : RateReviewInputBoundary
+    + execute(openLibraryID : String, rating : Integer, review : String) : void
+  }
+  class RateReviewPresenter {
+    - shelvedBookViewModel : ShelvedBookViewModel
+    + prepareSuccessView(data : RateReviewOutputData) : void
+    + prepareFailView(error : String) : void
+  }
+  class ShelvedBookViewModel {
+    + {static} VIEW_NAME : String = "ShelvedBook"
+    - state : ShelvedBookState
+    + getState() : ShelvedBookState
+    + setState(state : ShelvedBookState) : void
+    + addListener(l : ShelvedBookViewModelListener) : void
+    + notifyStateChanged() : void
+  }
+  class ShelvedBookState {
+    - openLibraryID : String
+    - title : String
+    - author : String
+    - isbn : String
+    - publicationYear : String
+    - dateAdded : String
+    - coverId : Integer
+    - rating : Integer
+    - reviewText : String
+    - message : String
+    - errorMessage : String
+  }
+  interface ShelvedBookViewModelListener {
+    + shelvedBookChanged() : void
+  }
+}
+
+package use_case.rate_review {
+  interface RateReviewInputBoundary {
+    + execute(inputData : RateReviewInputData) : void
+  }
+  class RateReviewInputData {
+    - openLibraryID : String
+    - rating : Integer
+    - review : String
+    + getOpenLibraryID() : String
+    + getRating() : Integer
+    + getReview() : String
+  }
+  class RateReviewInteractor {
+    - dataAccessObject : RateReviewDataAccessInterface
+    - rateReviewPresenter : RateReviewOutputBoundary
+    + execute(inputData : RateReviewInputData) : void
+  }
+  interface RateReviewOutputBoundary {
+    + prepareSuccessView(data : RateReviewOutputData) : void
+    + prepareFailView(errorMessage : String) : void
+  }
+  class RateReviewOutputData {
+    - openLibraryID : String
+    - rating : Integer
+    - review : String
+    + getOpenLibraryID() : String
+    + getRating() : Integer
+    + getReview() : String
+  }
+  interface RateReviewDataAccessInterface {
+    + getBook(openLibraryID : String) : Book
+    + getBookshelf() : Bookshelf
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+}
+
+package data_access {
+  class FileBookshelfDataAccessObject {
+    - filePath : Path
+    - bookshelf : Bookshelf
+    + getBook(openLibraryId : String) : Book
+    + getBookshelf() : Bookshelf
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+}
+
+package entity {
+  class Book {
+    + isShelved() : boolean
+    + getReview() : Review
+    + setReview(review : Review) : void
+  }
+  class Review {
+    + {static} MIN_RATING : int = 0
+    + {static} MAX_RATING : int = 5
+    - openLibraryID : String
+    - rating : Integer
+    - review : String
+    + getRating() : Integer
+    + getReview() : String
+  }
+  class Bookshelf
+}
+
+ShelvedBookView --> RateReviewController
+ShelvedBookView --> ShelvedBookViewModel
+ShelvedBookView ..|> ShelvedBookViewModelListener
+
+RateReviewController --> RateReviewInputBoundary
+RateReviewController ..> RateReviewInputData : creates
+RateReviewInteractor ..|> RateReviewInputBoundary
+RateReviewInteractor --> RateReviewOutputBoundary
+RateReviewInteractor --> RateReviewDataAccessInterface
+RateReviewInteractor ..> RateReviewOutputData : creates
+RateReviewInteractor ..> Review : creates
+
+RateReviewPresenter ..|> RateReviewOutputBoundary
+RateReviewPresenter --> ShelvedBookViewModel
+ShelvedBookViewModel *-- ShelvedBookState
+ShelvedBookViewModel o-- ShelvedBookViewModelListener
+
+FileBookshelfDataAccessObject ..|> RateReviewDataAccessInterface
+Bookshelf "1" o-- "*" Book
+Book "1" --> "0..1" Review
+@enduml

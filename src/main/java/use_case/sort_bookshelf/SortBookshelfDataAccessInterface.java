@@ -8,7 +8,7 @@ import entity.Bookshelf;
 public interface SortBookshelfDataAccessInterface {
     /**
      * Returns the user's bookshelf.
-     * @return the bookshelf, with its books in the user's custom order
+     * @return the bookshelf, with its books in the order they were added
      */
     Bookshelf getBookshelf();
 }
