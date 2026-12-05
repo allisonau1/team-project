@@ -3,7 +3,7 @@ package use_case.rate_review;
 import entity.Book;
 import entity.Review;
 
-/*
+/**
  * The rate and review interactor, the user may give a rating, review, or both.
  *
  */
@@ -22,12 +22,12 @@ public class RateReviewInteractor implements RateReviewInputBoundary{
         this.rateReviewPresenter = rateReviewOutputBoundary;
     }
 
-    /*
+    /**
      * Saves the user's review and/or rating for a book on their bookshelf.
      *
-     * Fails if the book is missing or not shelved, if both rating and review are not provided,
-     * if rating is outside MIN_RATING to MAX_RATING. A new submission replaces any existing
-     * review of the book.
+     * Fails if the book is missing or not shelved, or if the rating is outside MIN_RATING
+     * to MAX_RATING. A new submission replaces any existing review of the book; submitting
+     * no rating and no text clears it.
      *
      * @param rateReviewInputData the book's open library ID, rating, and review text
      */

@@ -9,6 +9,10 @@ import use_case.search.SearchInputData;
 public class SearchController {
     private final SearchInputBoundary userSearchUseCaseInteractor;
 
+    /**
+     * Creates the controller.
+     * @param userSearchUseCaseInteractor the input boundary that runs the use case
+     */
     public SearchController(SearchInputBoundary userSearchUseCaseInteractor) {
         this.userSearchUseCaseInteractor = userSearchUseCaseInteractor;
     }
@@ -18,8 +22,8 @@ public class SearchController {
      * @param query the query typed in
      */
     public void execute(String query) {
-        final SearchInputData signupInputData = new SearchInputData(query);
+        final SearchInputData searchInputData = new SearchInputData(query);
 
-        userSearchUseCaseInteractor.execute(signupInputData);
+        userSearchUseCaseInteractor.execute(searchInputData);
     }
 }

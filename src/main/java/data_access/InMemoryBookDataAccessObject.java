@@ -4,7 +4,6 @@ import entity.Book;
 import use_case.add_book.BookSearchDataAccessInterface;
 import use_case.search.SaveMemoryDataAccessInterface;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,19 +28,15 @@ public class InMemoryBookDataAccessObject implements BookSearchDataAccessInterfa
     }
 
     /**
-     * Save a book from the Search Interactor.
-     * @param results the books to store
+     * Replaces the cached books with the results of the latest successful search.
+     * An empty result list clears the cache. After replacement, {@code getBook}
+     * returns {@code null} for any book ID absent from the new results, even if
+     * the user still has that book's details open.
+     *
+     * @param results the books returned by the latest successful search
      */
     @Override
     public void saveSearchResults(List<Book> results) {
-        /**
-         * Replaces the cached books with the results of the latest successful search.
-         * An empty result list clears the cache. After replacement, {@code getBook}
-         * returns {@code null} for any book ID absent from the new results, even if
-         * the user still has that book's details open.
-         *
-         * @param results the books returned by the latest successful search
-         */
         books.clear();
         for (Book book : results) {
             save(book);
@@ -56,37 +51,5 @@ public class InMemoryBookDataAccessObject implements BookSearchDataAccessInterfa
     @Override
     public Book getBook(String openLibraryId) {
         return books.get(openLibraryId);
-    }
-
-    /**
-     * Checks whether a book with the given OpenLibraryID is stored.
-     * @param openLibraryId the OpenLibraryID of the book
-     * @return true if the book is stored, false otherwise
-     */
-    public boolean existsByOpenLibraryId(String openLibraryId) {
-        return books.containsKey(openLibraryId);
-    }
-
-    /**
-     * Removes the book with the given OpenLibraryID, if it is stored.
-     * @param openLibraryId the OpenLibraryID of the book to remove
-     */
-    public void remove(String openLibraryId) {
-        books.remove(openLibraryId);
-    }
-
-    /**
-     * Returns all stored books in the order they were added.
-     * @return a list of all stored books
-     */
-    public List<Book> getAllBooks() {
-        return new ArrayList<>(books.values());
-    }
-
-    /**
-     * Removes all stored books.
-     */
-    public void clear() {
-        books.clear();
     }
 }

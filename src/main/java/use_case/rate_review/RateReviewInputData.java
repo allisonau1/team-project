@@ -7,6 +7,12 @@ public class RateReviewInputData {
     private final Integer rating;
     private final String review;
 
+    /**
+     * Creates the input data.
+     * @param openLibraryID the Open Library ID of the book
+     * @param rating the rating, or null for no rating
+     * @param review the review text, or null for no text
+     */
     public RateReviewInputData(String openLibraryID, Integer rating, String review) {
         this.openLibraryID = openLibraryID;
         this.rating = rating;

@@ -16,10 +16,18 @@ public class SearchState {
     private List<String> isbns = new ArrayList<>();
     private List<Integer> publicationYears = new ArrayList<>();
 
+    /**
+     * Returns the result error.
+     * @return the result error
+     */
     public String getResultError() {
         return resultError;
     }
 
+    /**
+     * Replaces the shown results with a new list of search results.
+     * @param results one map of book details per result
+     */
     public void setResult(List<Map<String, Object>> results) {
         titles.clear();
         authors.clear();
@@ -44,30 +52,58 @@ public class SearchState {
         this.publicationYears = new ArrayList<>(publicationYears);
     }
 
+    /**
+     * Returns the titles.
+     * @return the titles
+     */
     public List<String> getTitles() {
         return titles;
     }
 
+    /**
+     * Returns the authors.
+     * @return the authors
+     */
     public List<String> getAuthors() {
         return authors;
     }
 
+    /**
+     * Returns the cover IDs.
+     * @return the cover IDs
+     */
     public List<Integer> getCoverIds() {
         return coverIds;
     }
 
+    /**
+     * Returns the Open Library IDs.
+     * @return the Open Library IDs
+     */
     public List<String> getOpenLibraryIds() {
         return openLibraryIds;
     }
 
+    /**
+     * Returns the ISBNs.
+     * @return the ISBNs
+     */
     public List<String> getIsbns() {
         return isbns;
     }
 
+    /**
+     * Returns the publication years.
+     * @return the publication years
+     */
     public List<Integer> getPublicationYears() {
         return publicationYears;
     }
 
+    /**
+     * Sets the result error.
+     * @param resultError the result error
+     */
     public void setResultError(String resultError) {
         this.resultError = resultError;
     }

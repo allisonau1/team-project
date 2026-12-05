@@ -4,9 +4,6 @@ import interface_adapter.ViewManagerModel;
 import use_case.search.SearchOutputBoundary;
 import use_case.search.SearchOutputData;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 /**
  * The Presenter for the Search Use Case.
@@ -15,6 +12,11 @@ public class SearchPresenter implements SearchOutputBoundary {
     private final SearchViewModel searchViewModel;
     private final ViewManagerModel viewManagerModel;
 
+    /**
+     * Creates the presenter.
+     * @param viewManagerModel the model that switches between views
+     * @param searchViewModel the view model to update
+     */
     public SearchPresenter(ViewManagerModel viewManagerModel,
                            SearchViewModel searchViewModel) {
         this.viewManagerModel = viewManagerModel;

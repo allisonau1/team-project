@@ -51,6 +51,10 @@ import view.SearchView;
 import view.ShelvedBookView;
 import view.ViewManager;
 
+/**
+ * Builds the application: creates the views, wires each use case
+ * (controller, interactor, presenter, data access) and returns the window.
+ */
 public class AppBuilder {
     private final JPanel cardPanel = new JPanel();
     private final CardLayout cardLayout = new CardLayout();
@@ -84,6 +88,10 @@ public class AppBuilder {
     private final AddBookViewModel addBookViewModel = new AddBookViewModel();
     private final RemoveBookViewModel removeBookViewModel = new RemoveBookViewModel();
 
+    /**
+     * Creates the builder and loads the saved bookshelf.
+     * @throws IOException if the bookshelf file exists but cannot be read
+     */
     public AppBuilder() throws IOException {
         cardPanel.setLayout(cardLayout);
     }
@@ -147,7 +155,6 @@ public class AppBuilder {
                 bookDataAccessObject, addBookOutputBoundary, inMemoryBookDataAccessObject);
 
         final AddBookController addBookController = new AddBookController(addBookInteractor);
-//        searchView.setAddBookController(addBookController);
         bookDetailsView.setAddBookController(addBookController);
         return this;
     }

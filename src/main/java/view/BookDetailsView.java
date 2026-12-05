@@ -38,6 +38,12 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
 
     private Integer shownCoverId;
 
+    /**
+     * Creates the Book Details view.
+     * @param viewModel the view model with the selected book
+     * @param addBookViewModel the view model with the add book result
+     * @param viewManagerModel the model that switches between views
+     */
     public BookDetailsView(BookViewModel viewModel, AddBookViewModel addBookViewModel, ViewManagerModel viewManagerModel) {
         this.viewModel = viewModel;
         this.addBookViewModel = addBookViewModel;
@@ -78,6 +84,10 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
         });
     }
 
+    /**
+     * Sets the controller that adds the book to the bookshelf.
+     * @param controller the add book controller
+     */
     public void setAddBookController(AddBookController controller) {
         this.addBookController = controller;
     }

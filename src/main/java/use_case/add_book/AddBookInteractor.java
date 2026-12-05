@@ -22,6 +22,7 @@ public class   AddBookInteractor implements AddBookInputBoundary {
      *
      * @param bookshelfDataAccessObject provides access to bookshelf data
      * @param addBookPresenter prepares the output for the user
+     * @param bookSearchDataAccessObject provides access to books from the latest search
      */
     public AddBookInteractor(
             BookshelfDataAccessInterface bookshelfDataAccessObject,
@@ -35,7 +36,7 @@ public class   AddBookInteractor implements AddBookInputBoundary {
     /**
      * Attempts to add a selected book to the user's bookshelf.
      *
-     * @param inputData contains the selected book as an object from the search.
+     * @param inputData contains the Open Library ID of the selected book
      */
     @Override
     public void execute(AddBookInputData inputData) {

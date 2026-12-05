@@ -8,12 +8,17 @@ import use_case.add_book.AddBookInputData;
 public class AddBookController {
      private final AddBookInputBoundary addBookInteractor;
 
+     /**
+      * Creates the controller.
+      * @param addBookInteractor the input boundary that runs the use case
+      */
      public AddBookController(AddBookInputBoundary addBookInteractor){
          this.addBookInteractor = addBookInteractor;
      }
 
     /**
      * Executes the Add Book Use Case.
+     * @param openLibraryId the Open Library ID of the book to add
      */
     public void execute(String openLibraryId){
         final AddBookInputData addBookInputData = new AddBookInputData(openLibraryId);

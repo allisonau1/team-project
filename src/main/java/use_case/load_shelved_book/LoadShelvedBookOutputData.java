@@ -43,38 +43,74 @@ public class LoadShelvedBookOutputData {
         this.reviewText = reviewText;
     }
 
+    /**
+     * Returns the Open Library ID.
+     * @return the Open Library ID
+     */
     public String getOpenLibraryId() {
         return openLibraryId;
     }
 
+    /**
+     * Returns the title.
+     * @return the title
+     */
     public String getTitle() {
         return title;
     }
 
+    /**
+     * Returns the author.
+     * @return the author
+     */
     public String getAuthor() {
         return author;
     }
 
+    /**
+     * Returns the ISBN.
+     * @return the ISBN
+     */
     public String getIsbn() {
         return isbn;
     }
 
+    /**
+     * Returns the publication year.
+     * @return the publication year
+     */
     public Integer getPublicationYear() {
         return publicationYear;
     }
 
+    /**
+     * Returns the date added.
+     * @return the date added
+     */
     public LocalDateTime getDateAdded() {
         return dateAdded;
     }
 
+    /**
+     * Returns the cover ID.
+     * @return the cover ID
+     */
     public Integer getCoverId() {
         return coverId;
     }
 
+    /**
+     * Returns the rating.
+     * @return the rating
+     */
     public Integer getRating() {
         return rating;
     }
 
+    /**
+     * Returns the review text.
+     * @return the review text
+     */
     public String getReviewText() {
         return reviewText;
     }
