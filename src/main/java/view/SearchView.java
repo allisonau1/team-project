@@ -30,7 +30,7 @@ public class SearchView extends JPanel implements ActionListener, SearchViewMode
     private final JTextField searchInputField = new JTextField(25);
     private final JLabel searchErrorField = new JLabel();
     private final JButton searchButton = new JButton("Search");
-    private final JButton backButton = new JButton("Back");
+    private final JButton backButton = new JButton("Back to bookshelf");
 
     private SearchController searchController = null;
 

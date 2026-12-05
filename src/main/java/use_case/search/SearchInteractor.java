@@ -14,11 +14,11 @@ import java.util.Map;
 public class SearchInteractor implements SearchInputBoundary {
     private final SearchDataAccessInterface searchDataAccessObject;
     private final SearchOutputBoundary presenter;
-    private final BookSearchDataAccessInterface searchResultsDataAccessObject;
+    private final SaveMemoryDataAccessInterface searchResultsDataAccessObject;
 
     public SearchInteractor(SearchDataAccessInterface searchDataAccessInterface,
                             SearchOutputBoundary presenter,
-                            BookSearchDataAccessInterface searchResultsDataAccessObject) {
+                            SaveMemoryDataAccessInterface searchResultsDataAccessObject) {
         this.searchDataAccessObject = searchDataAccessInterface;
         this.presenter = presenter;
         this.searchResultsDataAccessObject = searchResultsDataAccessObject;
