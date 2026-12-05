@@ -116,7 +116,6 @@ The MVP will focus on implementing the essential functionality needed for users 
 ## Entities
 
 ### Book
-- Book ID
 - Title
 - Author
 - ISBN
@@ -129,6 +128,8 @@ The MVP will focus on implementing the essential functionality needed for users 
 - Review
 - Rating
 
+### Bookshelf
+- Books
 ---
 
 ## API Usage
