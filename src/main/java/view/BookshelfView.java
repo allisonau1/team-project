@@ -17,7 +17,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
-import java.net.URL;
+import java.net.URI;
+import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -42,6 +43,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
     private static final double[] SLOTS_AREA = {0.11, 0.60, 0.78, 0.23};
     private static final double[] SORT_AREA = {0.50, 0.90, 0.47, 0.07};
     private static final double[] STATUS_AREA = {0.03, 0.90, 0.45, 0.07};
+    private static final double[] EMPTY_AREA = {0.22, 0.595, 0.56, 0.19};
     private static final double[] FALLBACK_SHELF_AREA = {0.03, 0.55, 0.94, 0.33};
     private static final double LEFT_ARROW_CENTER_X = 0.07;
     private static final double RIGHT_ARROW_CENTER_X = 0.93;
@@ -91,6 +93,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
     private final ArrowButton previousButton = new ArrowButton(true);
     private final ArrowButton nextButton = new ArrowButton(false);
     private final JLabel statusLabel = new JLabel(" ");
+    private final JPanel emptyPanel = new JPanel(new BorderLayout());
     private SortBookshelfController sortController;
 
     public BookshelfView(SortBookshelfViewModel viewModel, ViewManagerModel viewManagerModel) {
@@ -108,6 +111,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
         setLayout(null);   // components are placed by fractions in doLayout()
         buildComponents();
+        add(emptyPanel);   // added first so it is drawn on top of the shelf
         add(titleLabel);
         add(searchBox);
         add(previousButton);
@@ -131,6 +135,8 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
                 return label;
             }
         });
+        // Start on oldest first, the order the books were added in
+        sortBox.setSelectedItem(SortOption.DATE_OLDEST_FIRST);
         sortBox.addActionListener(evt -> {
             if (evt.getSource().equals(sortBox)) {
                 pageIndex = 0;
@@ -201,8 +207,9 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
         if (state.getError() != null) {
             statusLabel.setText(state.getError());
         } else {
-            statusLabel.setText(bookCount() == 0 ? "Your bookshelf is empty." : " ");
+            statusLabel.setText(" ");
         }
+        emptyPanel.setVisible(bookCount() == 0 && state.getError() == null);
     }
 
     // PAGING
@@ -281,6 +288,15 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
         statusLabel.setFont(SMALL_FONT);
         statusLabel.setForeground(TITLE_BROWN);
+
+        // Big message in the middle of the shelf when there are no books
+        // (plain labels, not HTML, so the pixel font is used)
+        final JLabel emptyLine = new JLabel("Your bookshelf is empty", SwingConstants.CENTER);
+        emptyLine.setFont(LABEL_FONT);
+        emptyLine.setForeground(Color.WHITE);
+        emptyPanel.add(emptyLine, BorderLayout.CENTER);   // centred both ways
+        emptyPanel.setOpaque(false);   // no box, just the text on the shelf
+        emptyPanel.setVisible(false);
     }
 
     @Override
@@ -292,6 +308,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
         place(slotsPanel, SLOTS_AREA, w, h);
         place(sortPanel, SORT_AREA, w, h);
         place(statusLabel, STATUS_AREA, w, h);
+        place(emptyPanel, EMPTY_AREA, w, h);
 
         final int arrowY = (int) (ARROW_CENTER_Y * h) - ARROW_SIZE / 2;
         previousButton.setBounds((int) (LEFT_ARROW_CENTER_X * w) - ARROW_SIZE / 2,
@@ -376,7 +393,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
             case DATE_OLDEST_FIRST:
                 return "Date added (oldest first)";
             default:
-                return "Custom order";
+                return option.name();
         }
     }
 
@@ -387,27 +404,28 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
     // ONE BOOK ON THE SHELF
 
-    /** One book slot: its cover, or its title if it has no cover. Click to select it. */
+    /** One book slot: its title, replaced by its cover once the cover loads. Click to select it. */
     private class BookSlot extends JPanel {
+        private static final int COVER_TIMEOUT_MS = 5000;
+
         BookSlot(String openLibraryId, String title, String author, Integer coverId, Integer rating) {
             setLayout(new BorderLayout());
             setBackground(SLOT_PINK);
             setToolTipText(title + " - " + author
                     + (rating == null ? "" : " (Rating: " + rating + " / 5)"));
 
-            if (coverId == null) {
-                final JLabel titleOnly = new JLabel(
-                        "<html><div style='text-align:center'>" + escapeHtml(title) + "</div></html>",
-                        SwingConstants.CENTER);
-                // the pixel font only has basic Latin letters, so fall back for other scripts
-                titleOnly.setFont(SMALL_FONT.canDisplayUpTo(title) == -1
-                        ? SMALL_FONT : new Font(Font.SANS_SERIF, Font.PLAIN, 10));
-                titleOnly.setForeground(TITLE_BROWN);
-                add(titleOnly, BorderLayout.CENTER);
-            } else {
-                final CoverPanel cover = new CoverPanel();
-                cover.loadCover(coverId);
-                add(cover, BorderLayout.CENTER);
+            // The title is always shown first. It stays if there is no cover or the cover fails to load.
+            final JLabel titleOnly = new JLabel(
+                    "<html><div style='text-align:center'>" + escapeHtml(title) + "</div></html>",
+                    SwingConstants.CENTER);
+            // the pixel font only has basic Latin letters, so fall back for other scripts
+            titleOnly.setFont(SMALL_FONT.canDisplayUpTo(title) == -1
+                    ? SMALL_FONT : new Font(Font.SANS_SERIF, Font.PLAIN, 10));
+            titleOnly.setForeground(TITLE_BROWN);
+            add(titleOnly, BorderLayout.CENTER);
+
+            if (coverId != null) {
+                loadCover(coverId);
             }
 
             addMouseListener(new MouseAdapter() {
@@ -421,41 +439,53 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
                 }
             });
         }
-    }
 
-    /** Pink box until the cover (from Open Library, by cover id) has loaded. */
-    private static class CoverPanel extends JPanel {
-        private Image image;
-
-        CoverPanel() {
-            setBackground(SLOT_PINK);
-        }
-
-        void loadCover(Integer coverId) {
+        /** Downloads the cover in the background and swaps it in for the title if it loads. */
+        private void loadCover(Integer coverId) {
             new SwingWorker<BufferedImage, Void>() {
                 @Override
                 protected BufferedImage doInBackground() throws Exception {
-                    return ImageIO.read(new URL("https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg"));
+                    final URLConnection connection = URI.create(
+                                    "https://covers.openlibrary.org/b/id/" + coverId + "-M.jpg?default=false")
+                            .toURL().openConnection();
+                    connection.setConnectTimeout(COVER_TIMEOUT_MS);
+                    connection.setReadTimeout(COVER_TIMEOUT_MS);
+                    try (InputStream in = connection.getInputStream()) {
+                        return ImageIO.read(in);
+                    }
                 }
 
                 @Override
                 protected void done() {
                     try {
-                        image = get();
-                        repaint();
+                        final BufferedImage image = get();
+                        if (image != null) {
+                            BookSlot.this.removeAll();
+                            BookSlot.this.add(new CoverPanel(image), BorderLayout.CENTER);
+                            BookSlot.this.revalidate();
+                            BookSlot.this.repaint();
+                        }
                     } catch (Exception ignored) {
-                        // keep the pink placeholder
+                        // keep the title text
                     }
                 }
             }.execute();
+        }
+    }
+
+    /** Draws one book cover, stretched to fill the slot. */
+    private static class CoverPanel extends JPanel {
+        private final Image image;
+
+        CoverPanel(Image image) {
+            this.image = image;
+            setOpaque(false);
         }
 
         @Override
         protected void paintComponent(Graphics g) {
             super.paintComponent(g);
-            if (image != null) {
-                g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
-            }
+            g.drawImage(image, 0, 0, getWidth(), getHeight(), null);
         }
     }
 
