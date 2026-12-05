@@ -1,0 +1,106 @@
+@startuml whole-project
+title My Digital Bookshelf
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package entity {
+  class Book {
+    - openLibraryId : String
+    - title : String
+    - author : String
+    - isbn : String
+    - publicationYear : Integer
+    - coverID : Integer
+    - dateAdded : LocalDateTime
+    - shelved : boolean
+    - review : Review
+    + getters / setters
+  }
+  class Bookshelf {
+    - books : ArrayList<Book>
+    + getBooks() : ArrayList<Book>
+    + addBook(book : Book) : void
+    + removeBook(book : Book) : void
+  }
+  class Review {
+    + {static} MIN_RATING : int = 0
+    + {static} MAX_RATING : int = 5
+    - rating : Integer
+    - review : String
+    + getRating() : Integer
+    + getReview() : String
+  }
+  class BookFactory {
+    + create(...) : Book
+  }
+}
+
+package use_case {
+  interface SearchDataAccessInterface {
+    + search(query : String) : List<Book>
+  }
+  interface SaveMemoryDataAccessInterface {
+    + getBook(openLibraryID : String) : Book
+    + saveSearchResults(results : List<Book>) : void
+  }
+  interface BookSearchDataAccessInterface {
+    + getBook(openLibraryID : String) : Book
+  }
+  interface BookshelfDataAccessInterface {
+    + getBookshelf() : Bookshelf
+    + existsOnBookshelf(openLibraryId : String) : boolean
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+  interface RemoveBookDataAccessInterface {
+    + getBook(openLibraryId : String) : Book
+    + getBookshelf() : Bookshelf
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+  interface RateReviewDataAccessInterface {
+    + getBook(openLibraryID : String) : Book
+    + getBookshelf() : Bookshelf
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+  interface SortBookshelfDataAccessInterface {
+    + getBookshelf() : Bookshelf
+  }
+  interface LoadShelvedBookDataAccessInterface {
+    + getBook(openLibraryId : String) : Book
+  }
+}
+
+package data_access {
+  class ApiSearchDataAccessObject {
+    + search(query : String) : List<Book>
+  }
+  class InMemoryBookDataAccessObject {
+    - books : Map<String, Book>
+    + saveSearchResults(results : List<Book>) : void
+    + getBook(openLibraryId : String) : Book
+  }
+  class FileBookshelfDataAccessObject {
+    - filePath : Path
+    - bookshelf : Bookshelf
+    + getBookshelf() : Bookshelf
+    + existsOnBookshelf(openLibraryId : String) : boolean
+    + saveBookshelf(bookshelf : Bookshelf) : void
+    + getBook(openLibraryId : String) : Book
+  }
+}
+
+Bookshelf "1" o-- "*" Book
+Book "1" --> "0..1" Review
+BookFactory ..> Book : creates
+
+ApiSearchDataAccessObject ..|> SearchDataAccessInterface
+InMemoryBookDataAccessObject ..|> SaveMemoryDataAccessInterface
+InMemoryBookDataAccessObject ..|> BookSearchDataAccessInterface
+FileBookshelfDataAccessObject ..|> BookshelfDataAccessInterface
+FileBookshelfDataAccessObject ..|> RemoveBookDataAccessInterface
+FileBookshelfDataAccessObject ..|> RateReviewDataAccessInterface
+FileBookshelfDataAccessObject ..|> SortBookshelfDataAccessInterface
+FileBookshelfDataAccessObject ..|> LoadShelvedBookDataAccessInterface
+FileBookshelfDataAccessObject --> "1" Bookshelf : stores
+InMemoryBookDataAccessObject --> "*" Book : searched books
+@enduml

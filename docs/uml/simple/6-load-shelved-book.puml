@@ -1,0 +1,43 @@
+@startuml 6-load-shelved-book
+title Use Case: Load Shelved Book Details
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+left to right direction
+
+class BookshelfView <<view>>
+class ShelvedBookView <<view>>
+class LoadShelvedBookController {
+  + execute(openLibraryId : String) : void
+}
+interface LoadShelvedBookInputBoundary {
+  + execute(data : LoadShelvedBookInputData) : void
+}
+class LoadShelvedBookInputData
+class LoadShelvedBookInteractor {
+  + execute(data : LoadShelvedBookInputData) : void
+}
+interface LoadShelvedBookOutputBoundary {
+  + prepareSuccessView(data : LoadShelvedBookOutputData) : void
+  + prepareFailView(error : String) : void
+}
+class LoadShelvedBookOutputData
+class LoadShelvedBookPresenter
+class ShelvedBookViewModel
+interface LoadShelvedBookDataAccessInterface {
+  + getBook(openLibraryId : String) : Book
+}
+class FileBookshelfDataAccessObject
+
+BookshelfView --> LoadShelvedBookController : book clicked
+LoadShelvedBookController --> LoadShelvedBookInputBoundary
+LoadShelvedBookController ..> LoadShelvedBookInputData : creates
+LoadShelvedBookInteractor ..|> LoadShelvedBookInputBoundary
+LoadShelvedBookInteractor --> LoadShelvedBookOutputBoundary
+LoadShelvedBookInteractor ..> LoadShelvedBookOutputData : creates
+LoadShelvedBookPresenter ..|> LoadShelvedBookOutputBoundary
+LoadShelvedBookPresenter --> ShelvedBookViewModel
+ShelvedBookViewModel <-- ShelvedBookView : listens
+LoadShelvedBookInteractor --> LoadShelvedBookDataAccessInterface
+FileBookshelfDataAccessObject ..|> LoadShelvedBookDataAccessInterface
+@enduml

@@ -1,0 +1,85 @@
+@startuml 3-remove-book
+title Use Case: Remove Book from Bookshelf
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package view {
+  class ShelvedBookView
+}
+package interface_adapter {
+  class RemoveBookController {
+    + execute(openLibraryId : String) : void
+  }
+  class RemoveBookPresenter {
+    + prepareSuccessView(data : RemoveBookOutputData) : void
+    + prepareFailView(errorMessage : String) : void
+  }
+  class RemoveBookViewModel {
+    + getState() : RemoveBookState
+    + setState(state : RemoveBookState) : void
+    + notifyStateChanged() : void
+  }
+  class RemoveBookState {
+    - removedOpenLibraryId : String
+    - message : String
+    - error : String
+  }
+}
+package use_case.remove_book {
+  interface RemoveBookInputBoundary {
+    + execute(data : RemoveBookInputData) : void
+  }
+  class RemoveBookInputData {
+    - openLibraryId : String
+  }
+  class RemoveBookInteractor {
+    + execute(data : RemoveBookInputData) : void
+  }
+  interface RemoveBookOutputBoundary {
+    + prepareSuccessView(data : RemoveBookOutputData) : void
+    + prepareFailView(errorMessage : String) : void
+  }
+  class RemoveBookOutputData {
+    - openLibraryId : String
+    - title : String
+  }
+  interface RemoveBookDataAccessInterface {
+    + getBook(openLibraryId : String) : Book
+    + getBookshelf() : Bookshelf
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+}
+package data_access {
+  class FileBookshelfDataAccessObject {
+    + getBook(openLibraryId : String) : Book
+    + getBookshelf() : Bookshelf
+    + saveBookshelf(bookshelf : Bookshelf) : void
+  }
+}
+package entity {
+  class Bookshelf {
+    - books : ArrayList<Book>
+    + removeBook(book : Book) : void
+  }
+  class Book {
+    - openLibraryId : String
+    - title : String
+  }
+}
+
+ShelvedBookView --> RemoveBookController
+ShelvedBookView --> RemoveBookViewModel
+RemoveBookController --> RemoveBookInputBoundary
+RemoveBookController ..> RemoveBookInputData : creates
+RemoveBookInteractor ..|> RemoveBookInputBoundary
+RemoveBookInteractor --> RemoveBookOutputBoundary
+RemoveBookInteractor --> RemoveBookDataAccessInterface
+RemoveBookInteractor ..> RemoveBookOutputData : creates
+RemoveBookInteractor ..> Bookshelf
+RemoveBookPresenter ..|> RemoveBookOutputBoundary
+RemoveBookPresenter --> RemoveBookViewModel
+RemoveBookViewModel *-- RemoveBookState
+FileBookshelfDataAccessObject ..|> RemoveBookDataAccessInterface
+Bookshelf "1" o-- "*" Book
+@enduml
