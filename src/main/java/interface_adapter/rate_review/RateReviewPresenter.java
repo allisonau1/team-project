@@ -1,4 +1,6 @@
 package interface_adapter.rate_review;
+import interface_adapter.shelved_book_details.ShelvedBookState;
+import interface_adapter.shelved_book_details.ShelvedBookViewModel;
 import use_case.rate_review.RateReviewOutputData;
 import use_case.rate_review.RateReviewOutputBoundary;
 
