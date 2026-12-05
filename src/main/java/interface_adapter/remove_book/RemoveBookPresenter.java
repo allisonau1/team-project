@@ -1,6 +1,5 @@
 package interface_adapter.remove_book;
 
-import interface_adapter.rate_review.ShelvedBookViewModel;
 import use_case.remove_book.RemoveBookOutputBoundary;
 import use_case.remove_book.RemoveBookOutputData;
 

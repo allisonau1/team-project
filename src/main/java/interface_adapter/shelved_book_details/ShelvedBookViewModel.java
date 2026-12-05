@@ -1,4 +1,4 @@
-package interface_adapter.rate_review;
+package interface_adapter.shelved_book_details;
 
 import java.util.ArrayList;
 import java.util.List;

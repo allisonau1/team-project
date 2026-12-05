@@ -1,6 +1,6 @@
 package view;
 
-import interface_adapter.rate_review.ShelvedBookViewModel;
+import interface_adapter.shelved_book_details.ShelvedBookViewModel;
 import interface_adapter.search.SearchController;
 import interface_adapter.sort_bookshelf.SortBookshelfController;
 import interface_adapter.sort_bookshelf.SortBookshelfState;
@@ -13,8 +13,6 @@ import use_case.sort_bookshelf.SortOption;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;

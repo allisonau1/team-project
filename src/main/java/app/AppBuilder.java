@@ -22,7 +22,7 @@ import interface_adapter.remove_book.RemoveBookPresenter;
 import interface_adapter.search.SearchController;
 import interface_adapter.search.SearchPresenter;
 import interface_adapter.search.SearchViewModel;
-import interface_adapter.rate_review.ShelvedBookViewModel;
+import interface_adapter.shelved_book_details.ShelvedBookViewModel;
 import interface_adapter.sort_bookshelf.SortBookshelfController;
 import interface_adapter.sort_bookshelf.SortBookshelfPresenter;
 import interface_adapter.load_shelved_book.LoadShelvedBookController;

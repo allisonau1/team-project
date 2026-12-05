@@ -1,4 +1,4 @@
-package interface_adapter.rate_review;
+package interface_adapter.shelved_book_details;
 
 /**
  * The state for the Shelved Book View. Which book is shown, its display details,

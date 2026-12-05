@@ -2,9 +2,9 @@ package view;
 
 import interface_adapter.ViewManagerModel;
 import interface_adapter.rate_review.RateReviewController;
-import interface_adapter.rate_review.ShelvedBookState;
-import interface_adapter.rate_review.ShelvedBookViewModel;
-import interface_adapter.rate_review.ShelvedBookViewModelListener;
+import interface_adapter.shelved_book_details.ShelvedBookState;
+import interface_adapter.shelved_book_details.ShelvedBookViewModel;
+import interface_adapter.shelved_book_details.ShelvedBookViewModelListener;
 import interface_adapter.remove_book.RemoveBookController;
 import interface_adapter.remove_book.RemoveBookState;
 import interface_adapter.remove_book.RemoveBookViewModel;

@@ -1,7 +1,7 @@
 package interface_adapter.load_shelved_book;
 
-import interface_adapter.rate_review.ShelvedBookState;
-import interface_adapter.rate_review.ShelvedBookViewModel;
+import interface_adapter.shelved_book_details.ShelvedBookState;
+import interface_adapter.shelved_book_details.ShelvedBookViewModel;
 import use_case.load_shelved_book.LoadShelvedBookOutputBoundary;
 import use_case.load_shelved_book.LoadShelvedBookOutputData;
 
