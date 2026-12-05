@@ -1,7 +1,4 @@
 package entity;
-import entity.Book;
-
-import java.net.Inet4Address;
 
 public class Review{
     public static final int MIN_RATING = 1;
