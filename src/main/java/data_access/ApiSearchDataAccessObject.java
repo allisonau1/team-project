@@ -32,6 +32,7 @@ public class ApiSearchDataAccessObject implements SearchDataAccessInterface {
     public List<Book> search(String query) {
         HttpUrl url = HttpUrl.get("https://openlibrary.org/search.json")
                 .newBuilder()
+                .addQueryParameter("fields", "key,title,author_name,first_publish_year,cover_i,isbn")
                 .addQueryParameter("q", query)
                 .build();
 
