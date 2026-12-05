@@ -99,6 +99,14 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
         this.viewManagerModel = viewManagerModel;
         this.viewModel.addListener(this);
 
+        // Reload the shelf every time it is shown, so books added, removed or
+        // reviewed on other screens appear without touching the sort dropdown.
+        this.viewManagerModel.addListener(() -> {
+            if (SortBookshelfViewModel.VIEW_NAME.equals(viewManagerModel.getCurrentViewName())) {
+                refresh();
+            }
+        });
+
         setLayout(null);   // components are placed by fractions in doLayout()
         buildComponents();
         add(titleLabel);
