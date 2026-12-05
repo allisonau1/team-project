@@ -43,6 +43,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
     private static final double[] SLOTS_AREA = {0.11, 0.60, 0.78, 0.23};
     private static final double[] SORT_AREA = {0.50, 0.90, 0.47, 0.07};
     private static final double[] STATUS_AREA = {0.03, 0.90, 0.45, 0.07};
+    private static final double[] EMPTY_AREA = {0.22, 0.595, 0.56, 0.19};
     private static final double[] FALLBACK_SHELF_AREA = {0.03, 0.55, 0.94, 0.33};
     private static final double LEFT_ARROW_CENTER_X = 0.07;
     private static final double RIGHT_ARROW_CENTER_X = 0.93;
@@ -92,6 +93,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
     private final ArrowButton previousButton = new ArrowButton(true);
     private final ArrowButton nextButton = new ArrowButton(false);
     private final JLabel statusLabel = new JLabel(" ");
+    private final JPanel emptyPanel = new JPanel(new BorderLayout());
     private SortBookshelfController sortController;
 
     public BookshelfView(SortBookshelfViewModel viewModel, ViewManagerModel viewManagerModel) {
@@ -109,6 +111,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
         setLayout(null);   // components are placed by fractions in doLayout()
         buildComponents();
+        add(emptyPanel);   // added first so it is drawn on top of the shelf
         add(titleLabel);
         add(searchBox);
         add(previousButton);
@@ -204,8 +207,9 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
         if (state.getError() != null) {
             statusLabel.setText(state.getError());
         } else {
-            statusLabel.setText(bookCount() == 0 ? "Your bookshelf is empty." : " ");
+            statusLabel.setText(" ");
         }
+        emptyPanel.setVisible(bookCount() == 0 && state.getError() == null);
     }
 
     // PAGING
@@ -284,6 +288,15 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
         statusLabel.setFont(SMALL_FONT);
         statusLabel.setForeground(TITLE_BROWN);
+
+        // Big message in the middle of the shelf when there are no books
+        // (plain labels, not HTML, so the pixel font is used)
+        final JLabel emptyLine = new JLabel("Your bookshelf is empty", SwingConstants.CENTER);
+        emptyLine.setFont(LABEL_FONT);
+        emptyLine.setForeground(Color.WHITE);
+        emptyPanel.add(emptyLine, BorderLayout.CENTER);   // centred both ways
+        emptyPanel.setOpaque(false);   // no box, just the text on the shelf
+        emptyPanel.setVisible(false);
     }
 
     @Override
@@ -295,6 +308,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
         place(slotsPanel, SLOTS_AREA, w, h);
         place(sortPanel, SORT_AREA, w, h);
         place(statusLabel, STATUS_AREA, w, h);
+        place(emptyPanel, EMPTY_AREA, w, h);
 
         final int arrowY = (int) (ARROW_CENTER_Y * h) - ARROW_SIZE / 2;
         previousButton.setBounds((int) (LEFT_ARROW_CENTER_X * w) - ARROW_SIZE / 2,
