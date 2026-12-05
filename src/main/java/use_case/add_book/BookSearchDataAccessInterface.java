@@ -17,10 +17,4 @@ public interface BookSearchDataAccessInterface {
      * @return the stored book, or null if it does not exist
      */
     Book getBook(String openLibraryID);
-
-    /**
-     * Save a book from the Search Interactor.
-     * @param results the books to store
-     */
-    void saveSearchResults(List<Book> results);
 }

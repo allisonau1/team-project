@@ -6,6 +6,8 @@ import interface_adapter.search.SearchController;
 import interface_adapter.search.SearchState;
 import interface_adapter.search.SearchViewModel;
 import interface_adapter.search.SearchViewModelListener;
+import interface_adapter.sort_bookshelf.SortBookshelfViewModel;
+
 import java.util.List;
 import javax.swing.*;
 import java.awt.*;
@@ -28,6 +30,7 @@ public class SearchView extends JPanel implements ActionListener, SearchViewMode
     private final JTextField searchInputField = new JTextField(25);
     private final JLabel searchErrorField = new JLabel();
     private final JButton searchButton = new JButton("Search");
+    private final JButton backButton = new JButton("Back to bookshelf");
 
     private SearchController searchController = null;
 
@@ -48,7 +51,9 @@ public class SearchView extends JPanel implements ActionListener, SearchViewMode
         JPanel searchPanel = new JPanel();
         searchPanel.add(searchInputField);
         searchPanel.add(searchButton);
+        searchPanel.add(backButton);
 
+        // search the title
         searchButton.addActionListener(
             new ActionListener() {
                 public void actionPerformed(ActionEvent evt) {
@@ -57,6 +62,16 @@ public class SearchView extends JPanel implements ActionListener, SearchViewMode
                     }
                 }
             }
+        );
+
+        backButton.addActionListener(
+                new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent evt) {
+                        viewManagerModel.setState(SortBookshelfViewModel.VIEW_NAME);
+                        viewManagerModel.notifyViewChanged();
+                    }
+                }
         );
 
         this.add(searchPanel, BorderLayout.NORTH);
