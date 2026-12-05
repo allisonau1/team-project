@@ -72,6 +72,7 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
                 if (viewManagerModel != null) {
                     viewManagerModel.setState(SortBookshelfViewModel.VIEW_NAME);
                     viewManagerModel.notifyViewChanged();
+                    statusLabel.setText(" ");
                 }
             }
         });
@@ -119,7 +120,6 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
 
         statusLabel.setText(state.getMessage());
         if (state.isSuccessful()) {
-            viewManagerModel.setState(SortBookshelfViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         }
     }
