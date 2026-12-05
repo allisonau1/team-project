@@ -2,6 +2,7 @@ package data_access;
 
 import entity.Book;
 import use_case.add_book.BookSearchDataAccessInterface;
+import use_case.search.SaveMemoryDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -16,7 +17,7 @@ import java.util.Map;
  * When the user chooses to add a book, the Add Book use case looks the book up here
  * and saves it through {@link FileBookshelfDataAccessObject}.
  */
-public class InMemoryBookDataAccessObject implements BookSearchDataAccessInterface {
+public class InMemoryBookDataAccessObject implements BookSearchDataAccessInterface, SaveMemoryDataAccessInterface {
     private final Map<String, Book> books = new LinkedHashMap<>();
 
     /**
