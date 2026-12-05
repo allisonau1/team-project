@@ -1,0 +1,59 @@
+@startuml 4-rate-review
+title Use Case: Rate and Review a Book
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class ShelvedBookView <<uc>>
+}
+package "Interface Adapters" #E4F8E1 {
+  class ShelvedBookViewModel <<uc>>
+  class RateReviewController <<uc>>
+  class RateReviewPresenter <<uc>>
+  class ShelvedBookState <<uc>>
+}
+package "Application Business Rules" #FBE4E9 {
+  class RateReviewInputData
+  class RateReviewOutputData
+  interface RateReviewInputBoundary
+  class RateReviewInteractor <<uc>>
+  interface RateReviewOutputBoundary
+  interface RateReviewDataAccessInterface
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+  class Review
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class FileBookshelfDataAccessObject
+}
+ShelvedBookView --> ShelvedBookViewModel
+ShelvedBookView --> RateReviewController
+ShelvedBookViewModel *-- ShelvedBookState
+RateReviewPresenter --> ShelvedBookViewModel
+RateReviewController --> RateReviewInputBoundary
+RateReviewController ..> RateReviewInputData
+RateReviewInteractor ..|> RateReviewInputBoundary
+RateReviewInteractor --> RateReviewInputData
+RateReviewInteractor --> RateReviewOutputBoundary
+RateReviewInteractor ..> RateReviewOutputData
+RateReviewPresenter ..|> RateReviewOutputBoundary
+RateReviewPresenter ..> RateReviewOutputData
+RateReviewInteractor --> RateReviewDataAccessInterface
+RateReviewInteractor ..> Book
+FileBookshelfDataAccessObject ..|> RateReviewDataAccessInterface
+FileBookshelfDataAccessObject --> Book
+Book --> Review
+@enduml

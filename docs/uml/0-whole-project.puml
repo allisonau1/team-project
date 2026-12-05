@@ -1,0 +1,164 @@
+@startuml 0-whole-project
+title My Digital Bookshelf - Whole Project
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+left to right direction
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class Main
+  class AppBuilder
+  class ViewManager
+  class BookshelfView
+  class SearchView
+  class BookDetailsView
+  class ShelvedBookView
+}
+package "Interface Adapters" #E4F8E1 {
+  class ViewManagerModel
+  class SearchController
+  class SearchPresenter
+  class SearchViewModel
+  class SearchState
+  class BookViewModel
+  class BookViewState
+  class AddBookController
+  class AddBookPresenter
+  class AddBookViewModel
+  class AddBookState
+  class RemoveBookController
+  class RemoveBookPresenter
+  class RemoveBookViewModel
+  class RemoveBookState
+  class RateReviewController
+  class RateReviewPresenter
+  class LoadShelvedBookController
+  class LoadShelvedBookPresenter
+  class ShelvedBookViewModel
+  class ShelvedBookState
+  class SortBookshelfController
+  class SortBookshelfPresenter
+  class SortBookshelfViewModel
+  class SortBookshelfState
+}
+package "Application Business Rules" #FBE4E9 {
+  interface SearchInputBoundary
+  class SearchInteractor
+  interface SearchOutputBoundary
+  interface AddBookInputBoundary
+  class AddBookInteractor
+  interface AddBookOutputBoundary
+  interface RemoveBookInputBoundary
+  class RemoveBookInteractor
+  interface RemoveBookOutputBoundary
+  interface RateReviewInputBoundary
+  class RateReviewInteractor
+  interface RateReviewOutputBoundary
+  interface SortBookshelfInputBoundary
+  class SortBookshelfInteractor
+  interface SortBookshelfOutputBoundary
+  interface LoadShelvedBookInputBoundary
+  class LoadShelvedBookInteractor
+  interface LoadShelvedBookOutputBoundary
+  interface SearchDataAccessInterface
+  interface SaveMemoryDataAccessInterface
+  interface BookSearchDataAccessInterface
+  interface BookshelfDataAccessInterface
+  interface RemoveBookDataAccessInterface
+  interface RateReviewDataAccessInterface
+  interface SortBookshelfDataAccessInterface
+  interface LoadShelvedBookDataAccessInterface
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+  class Bookshelf
+  class Review
+  class BookFactory
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class FileBookshelfDataAccessObject
+  class InMemoryBookDataAccessObject
+  class ApiSearchDataAccessObject
+}
+Main ..> AppBuilder
+ViewManager --> ViewManagerModel
+BookshelfView --> SortBookshelfController
+BookshelfView --> LoadShelvedBookController
+BookshelfView --> SortBookshelfViewModel
+SearchView --> SearchController
+SearchView --> SearchViewModel
+BookDetailsView --> AddBookController
+BookDetailsView --> BookViewModel
+BookDetailsView --> AddBookViewModel
+ShelvedBookView --> RateReviewController
+ShelvedBookView --> RemoveBookController
+ShelvedBookView --> ShelvedBookViewModel
+ShelvedBookView --> RemoveBookViewModel
+SearchViewModel *-- SearchState
+BookViewModel *-- BookViewState
+AddBookViewModel *-- AddBookState
+RemoveBookViewModel *-- RemoveBookState
+ShelvedBookViewModel *-- ShelvedBookState
+SortBookshelfViewModel *-- SortBookshelfState
+SearchPresenter --> SearchViewModel
+AddBookPresenter --> AddBookViewModel
+RemoveBookPresenter --> RemoveBookViewModel
+RateReviewPresenter --> ShelvedBookViewModel
+LoadShelvedBookPresenter --> ShelvedBookViewModel
+SortBookshelfPresenter --> SortBookshelfViewModel
+SearchController --> SearchInputBoundary
+SearchInteractor ..|> SearchInputBoundary
+SearchInteractor --> SearchOutputBoundary
+SearchPresenter ..|> SearchOutputBoundary
+AddBookController --> AddBookInputBoundary
+AddBookInteractor ..|> AddBookInputBoundary
+AddBookInteractor --> AddBookOutputBoundary
+AddBookPresenter ..|> AddBookOutputBoundary
+RemoveBookController --> RemoveBookInputBoundary
+RemoveBookInteractor ..|> RemoveBookInputBoundary
+RemoveBookInteractor --> RemoveBookOutputBoundary
+RemoveBookPresenter ..|> RemoveBookOutputBoundary
+RateReviewController --> RateReviewInputBoundary
+RateReviewInteractor ..|> RateReviewInputBoundary
+RateReviewInteractor --> RateReviewOutputBoundary
+RateReviewPresenter ..|> RateReviewOutputBoundary
+SortBookshelfController --> SortBookshelfInputBoundary
+SortBookshelfInteractor ..|> SortBookshelfInputBoundary
+SortBookshelfInteractor --> SortBookshelfOutputBoundary
+SortBookshelfPresenter ..|> SortBookshelfOutputBoundary
+LoadShelvedBookController --> LoadShelvedBookInputBoundary
+LoadShelvedBookInteractor ..|> LoadShelvedBookInputBoundary
+LoadShelvedBookInteractor --> LoadShelvedBookOutputBoundary
+LoadShelvedBookPresenter ..|> LoadShelvedBookOutputBoundary
+SearchInteractor --> SearchDataAccessInterface
+SearchInteractor --> SaveMemoryDataAccessInterface
+AddBookInteractor --> BookSearchDataAccessInterface
+AddBookInteractor --> BookshelfDataAccessInterface
+RemoveBookInteractor --> RemoveBookDataAccessInterface
+RateReviewInteractor --> RateReviewDataAccessInterface
+SortBookshelfInteractor --> SortBookshelfDataAccessInterface
+LoadShelvedBookInteractor --> LoadShelvedBookDataAccessInterface
+ApiSearchDataAccessObject ..|> SearchDataAccessInterface
+InMemoryBookDataAccessObject ..|> SaveMemoryDataAccessInterface
+InMemoryBookDataAccessObject ..|> BookSearchDataAccessInterface
+FileBookshelfDataAccessObject ..|> BookshelfDataAccessInterface
+FileBookshelfDataAccessObject ..|> RemoveBookDataAccessInterface
+FileBookshelfDataAccessObject ..|> RateReviewDataAccessInterface
+FileBookshelfDataAccessObject ..|> SortBookshelfDataAccessInterface
+FileBookshelfDataAccessObject ..|> LoadShelvedBookDataAccessInterface
+Bookshelf o-- Book
+Book --> Review
+BookFactory ..> Book
+FileBookshelfDataAccessObject --> Bookshelf
+@enduml

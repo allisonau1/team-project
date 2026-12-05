@@ -1,0 +1,59 @@
+@startuml 3-remove-book
+title Use Case: Remove Book from Bookshelf
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #9A9A9A
+  BorderColor<<uc>> #F5A623
+  BorderThickness<<uc>> 2
+}
+skinparam package {
+  FontSize 15
+  FontStyle bold
+}
+hide empty members
+hide <<uc>> stereotype
+package "Frameworks & Drivers (UI)" #DDEBFB {
+  class ShelvedBookView <<uc>>
+}
+package "Interface Adapters" #E4F8E1 {
+  class RemoveBookViewModel <<uc>>
+  class RemoveBookController <<uc>>
+  class RemoveBookPresenter <<uc>>
+  class RemoveBookState <<uc>>
+}
+package "Application Business Rules" #FBE4E9 {
+  class RemoveBookInputData
+  class RemoveBookOutputData
+  interface RemoveBookInputBoundary
+  class RemoveBookInteractor <<uc>>
+  interface RemoveBookOutputBoundary
+  interface RemoveBookDataAccessInterface
+}
+package "Enterprise Business Rules" #FFFDE3 {
+  class Book
+  class Bookshelf
+}
+package "Frameworks & Drivers (Data)" #DDEBFB {
+  class FileBookshelfDataAccessObject
+}
+ShelvedBookView --> RemoveBookViewModel
+ShelvedBookView --> RemoveBookController
+RemoveBookViewModel *-- RemoveBookState
+RemoveBookPresenter --> RemoveBookViewModel
+RemoveBookController --> RemoveBookInputBoundary
+RemoveBookController ..> RemoveBookInputData
+RemoveBookInteractor ..|> RemoveBookInputBoundary
+RemoveBookInteractor --> RemoveBookInputData
+RemoveBookInteractor --> RemoveBookOutputBoundary
+RemoveBookInteractor ..> RemoveBookOutputData
+RemoveBookPresenter ..|> RemoveBookOutputBoundary
+RemoveBookPresenter ..> RemoveBookOutputData
+RemoveBookInteractor --> RemoveBookDataAccessInterface
+RemoveBookInteractor ..> Book
+FileBookshelfDataAccessObject ..|> RemoveBookDataAccessInterface
+FileBookshelfDataAccessObject --> Book
+Bookshelf o-- Book
+@enduml
