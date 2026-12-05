@@ -22,9 +22,14 @@ import interface_adapter.remove_book.RemoveBookPresenter;
 import interface_adapter.search.SearchController;
 import interface_adapter.search.SearchPresenter;
 import interface_adapter.search.SearchViewModel;
-import interface_adapter.rate_review.ShelvedBookViewModel;
+import interface_adapter.shelved_book_details.ShelvedBookViewModel;
 import interface_adapter.sort_bookshelf.SortBookshelfController;
 import interface_adapter.sort_bookshelf.SortBookshelfPresenter;
+import interface_adapter.load_shelved_book.LoadShelvedBookController;
+import interface_adapter.load_shelved_book.LoadShelvedBookPresenter;
+import use_case.load_shelved_book.LoadShelvedBookInputBoundary;
+import use_case.load_shelved_book.LoadShelvedBookInteractor;
+import use_case.load_shelved_book.LoadShelvedBookOutputBoundary;
 import use_case.add_book.AddBookInputBoundary;
 import use_case.add_book.AddBookInteractor;
 import use_case.add_book.AddBookOutputBoundary;
@@ -116,23 +121,6 @@ public class AppBuilder {
         shelvedBookView = new ShelvedBookView(shelvedBookViewModel);   // assign first
         shelvedBookView.setViewManagerModel(viewManagerModel);
         cardPanel.add(shelvedBookView, ShelvedBookViewModel.VIEW_NAME);
-        // TEMP: clicking a shelf book opens the shelved book view
-//        bookshelfView.setOnBookSelected(id -> {
-//            final ShelvedBookState s = shelvedBookViewModel.getState();
-//            s.setOpenLibraryID(id);
-//            s.setTitle("Fantastic Mr Fox");
-//            s.setAuthor("Roald Dahl");
-//            s.setIsbn("9780142410349");
-//            s.setPublicationYear("1970");
-//            s.setDateAdded("25/11/2026");
-//            s.setCoverId(8739161);
-//            s.setRating(4);
-//            shelvedBookViewModel.setState(s);
-//            shelvedBookViewModel.notifyStateChanged();
-//
-//            viewManagerModel.setState(ShelvedBookViewModel.VIEW_NAME);
-//            viewManagerModel.notifyViewChanged();
-//        });
         return this;
     }
 
@@ -207,6 +195,23 @@ public class AppBuilder {
         final RateReviewController rateReviewController =
                 new RateReviewController(rateReviewInteractor);
         shelvedBookView.setRateReviewController(rateReviewController);
+        return this;
+    }
+
+    /**
+     * Adds the Load Shelved Book Use Case to the application.
+     * Clicking a book on the bookshelf loads its details into the Shelved Book View.
+     * @return this builder
+     */
+    public AppBuilder addLoadShelvedBookUseCase() {
+        final LoadShelvedBookOutputBoundary loadShelvedBookOutputBoundary =
+                new LoadShelvedBookPresenter(shelvedBookViewModel);
+        final LoadShelvedBookInputBoundary loadShelvedBookInteractor =
+                new LoadShelvedBookInteractor(bookDataAccessObject, loadShelvedBookOutputBoundary);
+
+        final LoadShelvedBookController loadShelvedBookController =
+                new LoadShelvedBookController(loadShelvedBookInteractor);
+        bookshelfView.setOnBookSelected(loadShelvedBookController::execute);
         return this;
     }
 
