@@ -132,6 +132,8 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
                 return label;
             }
         });
+        // Start on oldest first, the order the books were added in
+        sortBox.setSelectedItem(SortOption.DATE_OLDEST_FIRST);
         sortBox.addActionListener(evt -> {
             if (evt.getSource().equals(sortBox)) {
                 pageIndex = 0;
@@ -377,7 +379,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
             case DATE_OLDEST_FIRST:
                 return "Date added (oldest first)";
             default:
-                return "Custom order";
+                return option.name();
         }
     }
 
