@@ -258,30 +258,6 @@ class SortBookshelfInteractorTest {
     }
 
     /**
-     * Tests that the custom option leaves the books in the order they are stored.
-     */
-    @Test
-    void customOptionKeepsStoredOrderTest() {
-
-        // Arrange: deliberately not in any sorted order
-        Bookshelf bookshelf = new Bookshelf();
-        bookshelf.addBook(createBook("OL3W", "Charlie", "Z"));
-        bookshelf.addBook(createBook("OL1W", "Alpha", "Y"));
-        bookshelf.addBook(createBook("OL2W", "Bravo", "X"));
-
-        // Act
-        OutputRecorder recorder = runSort(bookshelf, SortOption.CUSTOM);
-
-        // Assert
-        assertNotNull(recorder.success);
-        assertNull(recorder.failure);
-
-        assertEquals(List.of("OL3W", "OL1W", "OL2W"),
-                recorder.success.getOpenLibraryIds());
-        assertEquals(SortOption.CUSTOM, recorder.success.getSortOption());
-    }
-
-    /**
      * Tests that sorting does not change the order of the books stored on the bookshelf.
      */
     @Test

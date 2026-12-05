@@ -8,7 +8,7 @@ import entity.Book;
 
 /**
  * The interactor for the Sort Bookshelf use case.
- * Sorts a copy of the bookshelf so the user's custom order is never modified.
+ * Sorts a copy of the bookshelf so the stored order is never modified.
  */
 public class SortBookshelfInteractor implements SortBookshelfInputBoundary {
     private final SortBookshelfDataAccessInterface dataAccess;
@@ -27,13 +27,10 @@ public class SortBookshelfInteractor implements SortBookshelfInputBoundary {
 
     @Override
     public void execute(SortBookshelfInputData inputData) {
-        // Copy so the stored (custom) order is never modified
+        // Copy so the stored order is never modified
         List<Book> books = new ArrayList<>(dataAccess.getBookshelf().getBooks());
 
-        Comparator<Book> comparator = getComparator(inputData.getSortOption());
-        if (comparator != null) {
-            books.sort(comparator);
-        }
+        books.sort(getComparator(inputData.getSortOption()));
 
         // Turn the entities into plain data before they leave the use case
         final List<String> openLibraryIds = new ArrayList<>();
@@ -56,7 +53,7 @@ public class SortBookshelfInteractor implements SortBookshelfInputBoundary {
     /**
      * Returns the comparator for a sort option.
      * @param option the sort option
-     * @return the comparator, or null for CUSTOM (no sorting)
+     * @return the comparator
      */
     private Comparator<Book> getComparator(SortOption option) {
         switch (option) {
@@ -73,7 +70,7 @@ public class SortBookshelfInteractor implements SortBookshelfInputBoundary {
             case DATE_OLDEST_FIRST:
                 return new DateAddedComparator(false);
             default:
-                return null; // CUSTOM: leave the list in the user's order
+                throw new IllegalArgumentException("Unknown sort option: " + option);
         }
     }
 }
