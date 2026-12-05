@@ -5,7 +5,7 @@ package use_case.add_book;
  */
 public interface AddBookInputBoundary {
     /**
-     * Executes the Add Book usee case
+     * Executes the Add Book use case
      * @param addBookInputData the input data
      */
     void execute(AddBookInputData addBookInputData);

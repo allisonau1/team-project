@@ -9,6 +9,10 @@ import use_case.remove_book.RemoveBookOutputData;
 public class RemoveBookPresenter implements RemoveBookOutputBoundary {
     private final RemoveBookViewModel removeBookViewModel;
 
+    /**
+     * Creates the presenter.
+     * @param removeBookViewModel the view model to update
+     */
     public RemoveBookPresenter(RemoveBookViewModel removeBookViewModel) {
         this.removeBookViewModel = removeBookViewModel;
     }

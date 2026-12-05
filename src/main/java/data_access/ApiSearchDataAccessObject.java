@@ -19,15 +19,19 @@ import java.util.List;
 public class ApiSearchDataAccessObject implements SearchDataAccessInterface {
     private final OkHttpClient client = new OkHttpClient();
 
+    /**
+     * Quick manual test: runs one search against the real API.
+     * @param args unused
+     */
     public static void main(String[] args) {
         ApiSearchDataAccessObject dao = new ApiSearchDataAccessObject();
         dao.search("Harry Potter");
     }
 
     /**
-     * Construct this DAO for searching from the API.
-     * @param query the query that pass into the API
-     * @throws IOException if there is an IOException when accessing the file
+     * Searches Open Library for books matching the query.
+     * @param query the text to search for
+     * @return up to 10 matching books, or null if the request failed
      */
     public List<Book> search(String query) {
         HttpUrl url = HttpUrl.get("https://openlibrary.org/search.json")

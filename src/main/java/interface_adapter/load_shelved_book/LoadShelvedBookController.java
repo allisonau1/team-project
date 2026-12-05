@@ -9,6 +9,10 @@ import use_case.load_shelved_book.LoadShelvedBookInputData;
 public class LoadShelvedBookController {
     private final LoadShelvedBookInputBoundary loadShelvedBookInteractor;
 
+    /**
+     * Creates the controller.
+     * @param loadShelvedBookInteractor the input boundary that runs the use case
+     */
     public LoadShelvedBookController(LoadShelvedBookInputBoundary loadShelvedBookInteractor) {
         this.loadShelvedBookInteractor = loadShelvedBookInteractor;
     }

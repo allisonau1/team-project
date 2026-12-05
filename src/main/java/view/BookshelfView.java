@@ -1,7 +1,6 @@
 package view;
 
 import interface_adapter.shelved_book_details.ShelvedBookViewModel;
-import interface_adapter.search.SearchController;
 import interface_adapter.sort_bookshelf.SortBookshelfController;
 import interface_adapter.sort_bookshelf.SortBookshelfState;
 import interface_adapter.sort_bookshelf.SortBookshelfViewModel;
@@ -69,10 +68,7 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
 
     private final SortBookshelfViewModel viewModel;
     private final ViewManagerModel viewManagerModel;
-    //private SortBookshelfController sortController;
-    private SearchController searchController;
     private Consumer<String> onBookSelected;
-    private Consumer<String> onSearch;
 
     private final BufferedImage backgroundImage = loadBackground();
 
@@ -96,6 +92,11 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
     private final JPanel emptyPanel = new JPanel(new BorderLayout());
     private SortBookshelfController sortController;
 
+    /**
+     * Creates the Bookshelf view.
+     * @param viewModel the view model with the sorted books
+     * @param viewManagerModel the model that switches between views
+     */
     public BookshelfView(SortBookshelfViewModel viewModel, ViewManagerModel viewManagerModel) {
         this.viewModel = viewModel;
         this.viewManagerModel = viewManagerModel;
@@ -144,13 +145,6 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
             }
         });
 
-//        // TEMP: fake book so there's something to click
-//        openLibraryIds.add("OL45804W");
-//        titles.add("Fantastic Mr Fox");
-//        authors.add("Roald Dahl");
-//        coverIds.add(8739161);
-//        ratings.add(5);
-
         showPage();  // empty slots and dimmed arrows until the first state arrives
     }
 
@@ -168,14 +162,6 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
      */
     public void setOnBookSelected(Consumer<String> onBookSelected) {
         this.onBookSelected = onBookSelected;
-    }
-
-    /**
-     * Sets what happens when the user presses Enter in the search box.
-     * @param onSearch receives the text that was typed
-     */
-    public void setOnSearch(Consumer<String> onSearch) {
-        this.onSearch = onSearch;
     }
 
     /**
@@ -552,6 +538,10 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
     }
 
     // QUICK MANUAL TEST (view only: fills the state by hand, no use case or entity involved)
+    /**
+     * Quick manual test: shows the view with fake books, no use case involved.
+     * @param args unused
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             final SortBookshelfViewModel viewModel = new SortBookshelfViewModel();
@@ -587,7 +577,6 @@ public class BookshelfView extends JPanel implements SortBookshelfViewModelListe
             viewModel.notifyStateChanged();
 
             view.setOnBookSelected(id -> System.out.println("Selected " + id));
-            view.setOnSearch(text -> System.out.println("Search: " + text));
 
             final JFrame frame = new JFrame("My Bookshelf");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

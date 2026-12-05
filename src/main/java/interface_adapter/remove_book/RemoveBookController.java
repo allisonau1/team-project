@@ -9,6 +9,10 @@ import use_case.remove_book.RemoveBookInputData;
 public class RemoveBookController {
     private final RemoveBookInputBoundary removeBookInteractor;
 
+    /**
+     * Creates the controller.
+     * @param removeBookInteractor the input boundary that runs the use case
+     */
     public RemoveBookController(RemoveBookInputBoundary removeBookInteractor) {
         this.removeBookInteractor = removeBookInteractor;
     }

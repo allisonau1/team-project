@@ -1,14 +1,20 @@
 package use_case.rate_review;
 
 /**
- * Stores the output data produced after successfully
- * adding a book to the user's bookshelf.
+ * Stores the output data produced after a rating and/or review
+ * is successfully saved.
  */
 public class RateReviewOutputData  {
     private final String openLibraryID;
     private final Integer rating;
     private final String review;
 
+    /**
+     * Creates the output data.
+     * @param openLibraryID the Open Library ID of the book
+     * @param rating the saved rating, or null if none
+     * @param review the saved review text
+     */
     public RateReviewOutputData(String openLibraryID, Integer rating, String review) {
         this.openLibraryID = openLibraryID;
         this.rating = rating;

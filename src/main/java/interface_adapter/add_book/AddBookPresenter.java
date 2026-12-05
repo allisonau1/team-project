@@ -9,6 +9,10 @@ import use_case.add_book.AddBookOutputData;
 public class AddBookPresenter implements AddBookOutputBoundary {
     private final AddBookViewModel addBookViewModel;
 
+    /**
+     * Creates the presenter.
+     * @param addBookViewModel the view model to update
+     */
     public AddBookPresenter(AddBookViewModel addBookViewModel){
         this.addBookViewModel = addBookViewModel;
     }
