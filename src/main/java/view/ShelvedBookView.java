@@ -21,10 +21,8 @@ import java.awt.image.BufferedImage;
 import java.net.URL;
 
 /**
- * Plain (no custom colours or fonts) Swing view of a single shelved book's details
- * with a rating dropdown, star display, review box, Save Review & Rating button
- * and Remove Book button.
- * It only reads from the view model's state; it does not depend on the Book entity.
+ * Swing view of a single shelved book's details with a
+ * rating dropdown, star display, review box, Save Review & Rating button and Remove Book button.
  */
 public class ShelvedBookView extends JPanel implements ShelvedBookViewModelListener, RemoveBookViewModelListener {
 

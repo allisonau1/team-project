@@ -118,7 +118,7 @@ public class AppBuilder {
      */
     public AppBuilder addShelvedBookView() {
         shelvedBookViewModel = new ShelvedBookViewModel();
-        shelvedBookView = new ShelvedBookView(shelvedBookViewModel);   // assign first
+        shelvedBookView = new ShelvedBookView(shelvedBookViewModel);
         shelvedBookView.setViewManagerModel(viewManagerModel);
         cardPanel.add(shelvedBookView, ShelvedBookViewModel.VIEW_NAME);
         return this;
@@ -147,7 +147,6 @@ public class AppBuilder {
                 bookDataAccessObject, addBookOutputBoundary, inMemoryBookDataAccessObject);
 
         final AddBookController addBookController = new AddBookController(addBookInteractor);
-//        searchView.setAddBookController(addBookController);
         bookDetailsView.setAddBookController(addBookController);
         return this;
     }

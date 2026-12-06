@@ -63,7 +63,7 @@ public class RateReviewInteractor implements RateReviewInputBoundary{
             book.setReview(review);
             dataAccessObject.saveBookshelf(dataAccessObject.getBookshelf());
             rateReviewPresenter.prepareSuccessView(new RateReviewOutputData(book.getOpenLibraryId(),
-                    review.getRating(), review.getReview()));
+                    review.getRating(), review.getReviewText()));
 
         }
 

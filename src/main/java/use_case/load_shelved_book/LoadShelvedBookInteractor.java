@@ -38,8 +38,8 @@ public class LoadShelvedBookInteractor implements LoadShelvedBookInputBoundary {
         // Turn the entity into plain data before it leaves the use case
         final Review review = book.getReview();
         final Integer rating = review == null ? null : review.getRating();
-        final String reviewText = review == null || review.getReview() == null
-                ? "" : review.getReview();
+        final String reviewText = review == null || review.getReviewText() == null
+                ? "" : review.getReviewText();
 
         loadShelvedBookPresenter.prepareSuccessView(new LoadShelvedBookOutputData(
                 book.getOpenLibraryId(),

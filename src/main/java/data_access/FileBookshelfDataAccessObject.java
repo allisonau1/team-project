@@ -162,7 +162,7 @@ public class FileBookshelfDataAccessObject
 
         Review review = book.getReview();
         json.put(RATING, review == null ? JSONObject.NULL : orNull(review.getRating()));
-        json.put(REVIEW, review == null ? JSONObject.NULL : orNull(review.getReview()));
+        json.put(REVIEW, review == null ? JSONObject.NULL : orNull(review.getReviewText()));
         return json;
     }
 
