@@ -59,34 +59,10 @@ public class InMemoryBookDataAccessObject implements BookSearchDataAccessInterfa
     }
 
     /**
-     * Checks whether a book with the given OpenLibraryID is stored.
-     * @param openLibraryId the OpenLibraryID of the book
-     * @return true if the book is stored, false otherwise
-     */
-    public boolean existsByOpenLibraryId(String openLibraryId) {
-        return books.containsKey(openLibraryId);
-    }
-
-    /**
      * Removes the book with the given OpenLibraryID, if it is stored.
      * @param openLibraryId the OpenLibraryID of the book to remove
      */
     public void remove(String openLibraryId) {
         books.remove(openLibraryId);
-    }
-
-    /**
-     * Returns all stored books in the order they were added.
-     * @return a list of all stored books
-     */
-    public List<Book> getAllBooks() {
-        return new ArrayList<>(books.values());
-    }
-
-    /**
-     * Removes all stored books.
-     */
-    public void clear() {
-        books.clear();
     }
 }
