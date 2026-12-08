@@ -1,7 +1,6 @@
 package use_case.sort_bookshelf;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import entity.Book;
@@ -30,7 +29,7 @@ public class SortBookshelfInteractor implements SortBookshelfInputBoundary {
         // Copy so the stored order is never modified
         List<Book> books = new ArrayList<>(dataAccess.getBookshelf().getBooks());
 
-        books.sort(getComparator(inputData.getSortOption()));
+        books.sort(inputData.getSortOption().getComparator());
 
         // Turn the entities into plain data before they leave the use case
         final List<String> openLibraryIds = new ArrayList<>();
@@ -48,29 +47,5 @@ public class SortBookshelfInteractor implements SortBookshelfInputBoundary {
 
         presenter.prepareSuccessView(new SortBookshelfOutputData(
                 openLibraryIds, titles, authors, coverIds, ratings, inputData.getSortOption()));
-    }
-
-    /**
-     * Returns the comparator for a sort option.
-     * @param option the sort option
-     * @return the comparator
-     */
-    private Comparator<Book> getComparator(SortOption option) {
-        switch (option) {
-            case TITLE:
-                return new TitleComparator();
-            case AUTHOR:
-                return new AuthorComparator();
-            case RATING_HIGH_TO_LOW:
-                return new RatingComparator(true);
-            case RATING_LOW_TO_HIGH:
-                return new RatingComparator(false);
-            case DATE_NEWEST_FIRST:
-                return new DateAddedComparator(true);
-            case DATE_OLDEST_FIRST:
-                return new DateAddedComparator(false);
-            default:
-                throw new IllegalArgumentException("Unknown sort option: " + option);
-        }
     }
 }
