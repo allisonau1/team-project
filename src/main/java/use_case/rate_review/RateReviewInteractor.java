@@ -25,9 +25,10 @@ public class RateReviewInteractor implements RateReviewInputBoundary{
     /*
      * Saves the user's review and/or rating for a book on their bookshelf.
      *
-     * Fails if the book is missing or not shelved, if both rating and review are not provided,
-     * if rating is outside MIN_RATING to MAX_RATING. A new submission replaces any existing
-     * review of the book.
+     * Fails if the book does not exist or is not on the bookshelf,
+     * or if a non-null rating falls outside MIN_RATING and MAX_RATING.
+     * If both rating and trimmed review text are empty, any existing review on the book is
+     * cleared and saved. Otherwise, a new Review replaces any existing review and is saved.
      *
      * @param rateReviewInputData the book's open library ID, rating, and review text
      */
@@ -58,7 +59,8 @@ public class RateReviewInteractor implements RateReviewInputBoundary{
             rateReviewPresenter.prepareSuccessView(new RateReviewOutputData(book.getOpenLibraryId(),
                     null, ""));
 
-        }else { // saves review to book
+        }else {
+            // saves review to book
             final Review review = new Review(openLibraryID, reviewRating, reviewText);
             book.setReview(review);
             dataAccessObject.saveBookshelf(dataAccessObject.getBookshelf());
