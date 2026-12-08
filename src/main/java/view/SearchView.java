@@ -18,7 +18,7 @@ import java.awt.image.BufferedImage;
 import java.net.URL;
 
 /**
- * The View for when the user is logging into the program.
+ * The View for searching Open Library and choosing a book from the results.
  */
 public class SearchView extends JPanel implements ActionListener, SearchViewModelListener {
     private final JPanel resultsPanel = new JPanel();
@@ -34,6 +34,12 @@ public class SearchView extends JPanel implements ActionListener, SearchViewMode
 
     private SearchController searchController = null;
 
+    /**
+     * Creates the Search view.
+     * @param searchViewModel the view model with the search results
+     * @param bookViewModel the view model for the selected book
+     * @param viewManagerModel the model that switches between views
+     */
     public SearchView(SearchViewModel searchViewModel, BookViewModel bookViewModel, ViewManagerModel viewManagerModel) {
 
         this.setLayout(new BorderLayout());
@@ -93,6 +99,10 @@ public class SearchView extends JPanel implements ActionListener, SearchViewMode
         searchErrorField.setText(state.getResultError());
     }
 
+    /**
+     * Sets the controller that runs the search.
+     * @param searchController the search controller
+     */
     public void setSearchController(SearchController searchController) {
         this.searchController = searchController;
     }

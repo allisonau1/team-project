@@ -8,7 +8,7 @@ import java.awt.*;
 
 
 /**
- * The View Manager for the program. It listens for property change events
+ * The View Manager for the program. It listens for changes
  * in the ViewManagerModel and updates which View should be visible.
  */
 public class ViewManager implements ViewManagerModelListener {
@@ -16,6 +16,12 @@ public class ViewManager implements ViewManagerModelListener {
     private final JPanel views;
     private final ViewManagerModel viewManagerModel;
 
+    /**
+     * Creates the view manager and starts listening for view changes.
+     * @param views the panel holding every view
+     * @param cardLayout the layout used to show one view at a time
+     * @param viewManagerModel the model that says which view to show
+     */
     public ViewManager(JPanel views, CardLayout cardLayout, ViewManagerModel viewManagerModel) {
         this.views = views;
         this.cardLayout = cardLayout;

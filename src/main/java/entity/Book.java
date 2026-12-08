@@ -16,6 +16,15 @@ public class Book {
     private Review review;
 
 
+    /**
+     * Creates a book that is not yet on the bookshelf and has no review.
+     * @param openLibraryId the Open Library ID of the book
+     * @param title the title of the book, may be null
+     * @param author the author of the book, may be null
+     * @param publicationYear the first publication year, may be null
+     * @param isbn the ISBN of the book, may be null
+     * @param coverID the Open Library cover ID, may be null
+     */
     public Book(String openLibraryId, String title, String author,
                  Integer publicationYear, String isbn,
                 Integer coverID){

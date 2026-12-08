@@ -1,7 +1,6 @@
 package use_case.search;
 
 import entity.Book;
-import use_case.add_book.BookSearchDataAccessInterface;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,6 +15,12 @@ public class SearchInteractor implements SearchInputBoundary {
     private final SearchOutputBoundary presenter;
     private final SaveMemoryDataAccessInterface searchResultsDataAccessObject;
 
+    /**
+     * Creates the interactor.
+     * @param searchDataAccessInterface searches for books
+     * @param presenter prepares the output for the user
+     * @param searchResultsDataAccessObject stores the latest search results
+     */
     public SearchInteractor(SearchDataAccessInterface searchDataAccessInterface,
                             SearchOutputBoundary presenter,
                             SaveMemoryDataAccessInterface searchResultsDataAccessObject) {

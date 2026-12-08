@@ -11,18 +11,33 @@ public class RemoveBookViewModel {
 
     private RemoveBookState state = new RemoveBookState();
 
+    /**
+     * Returns the state.
+     * @return the state
+     */
     public RemoveBookState getState() {
         return this.state;
     }
 
+    /**
+     * Sets the state.
+     * @param state the state
+     */
     public void setState(RemoveBookState state) {
         this.state = state;
     }
 
+    /**
+     * Adds a listener to be told when the state changes.
+     * @param listener the listener to add
+     */
     public void addListener(RemoveBookViewModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Tells every listener that the state has changed.
+     */
     public void notifyStateChanged() {
         for (RemoveBookViewModelListener listener : listeners) {
             listener.stateChanged();

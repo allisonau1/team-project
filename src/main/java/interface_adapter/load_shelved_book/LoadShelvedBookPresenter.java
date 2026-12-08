@@ -17,6 +17,10 @@ public class LoadShelvedBookPresenter implements LoadShelvedBookOutputBoundary {
 
     private final ShelvedBookViewModel shelvedBookViewModel;
 
+    /**
+     * Creates the presenter.
+     * @param shelvedBookViewModel the view model to update
+     */
     public LoadShelvedBookPresenter(ShelvedBookViewModel shelvedBookViewModel) {
         this.shelvedBookViewModel = shelvedBookViewModel;
     }

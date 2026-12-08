@@ -2,7 +2,6 @@ package use_case.add_book;
 
 import entity.Book;
 
-import java.util.List;
 
 /**
  * Data access interface for retrieving books

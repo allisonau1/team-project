@@ -15,9 +15,9 @@ public class AddBookInputData {
     }
 
     /**
-    * Returns the selected book.
-    *
-    * @return the selected book by its open library ID.
+     * Returns the Open Library ID of the selected book.
+     *
+     * @return the selected book's Open Library ID
      */
     public String getOpenLibraryID() {
             return this.openLibraryID;

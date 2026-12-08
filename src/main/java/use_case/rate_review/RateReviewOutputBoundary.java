@@ -1,5 +1,8 @@
 package use_case.rate_review;
 
+/**
+ * Output Boundary for the Rate and Review use case.
+ */
 public interface RateReviewOutputBoundary {
     /**
      * Prepares the success view for the Rate Review Book use case

@@ -22,7 +22,7 @@ import java.net.URL;
 
 /**
  * Plain (no custom colours or fonts) Swing view of a single shelved book's details
- * with a rating dropdown, star display, review box, Save Review & Rating button
+ * with a rating dropdown, star display, review box, Save Review &amp; Rating button
  * and Remove Book button.
  * It only reads from the view model's state; it does not depend on the Book entity.
  */
@@ -52,10 +52,18 @@ public class ShelvedBookView extends JPanel implements ShelvedBookViewModelListe
 
     private Integer shownCoverId;
 
+    /**
+     * Sets the model used to switch back to the bookshelf.
+     * @param viewManagerModel the model that switches between views
+     */
     public void setViewManagerModel(ViewManagerModel viewManagerModel) {
         this.viewManagerModel = viewManagerModel;
     }
 
+    /**
+     * Creates the Shelved Book view.
+     * @param shelvedBookViewModel the view model with the book being shown
+     */
     public ShelvedBookView(ShelvedBookViewModel shelvedBookViewModel) {
         this.shelvedBookViewModel = shelvedBookViewModel;
         this.shelvedBookViewModel.addListener(this);
@@ -126,14 +134,26 @@ public class ShelvedBookView extends JPanel implements ShelvedBookViewModelListe
         });
     }
 
+    /**
+     * Sets the controller that saves the rating and review.
+     * @param controller the rate and review controller
+     */
     public void setRateReviewController(RateReviewController controller) {
         this.rateReviewController = controller;
     }
 
+    /**
+     * Sets the controller that removes the book from the bookshelf.
+     * @param controller the remove book controller
+     */
     public void setRemoveBookController(RemoveBookController controller) {
         this.removeBookController = controller;
     }
 
+    /**
+     * Sets the view model with the remove book result and listens to it.
+     * @param removeBookViewModel the remove book view model
+     */
     public void setRemoveBookViewModel(RemoveBookViewModel removeBookViewModel) {
         this.removeBookViewModel = removeBookViewModel;
         removeBookViewModel.addListener(this);
@@ -358,6 +378,10 @@ public class ShelvedBookView extends JPanel implements ShelvedBookViewModelListe
 
     // QUICK MANUAL TEST (view only: fills the state by hand, no use case or entity involved)
 
+    /**
+     * Quick manual test: shows the view with a fake book, no use case involved.
+     * @param args unused
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             final ShelvedBookViewModel viewModel = new ShelvedBookViewModel();

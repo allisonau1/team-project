@@ -1,5 +1,8 @@
 package use_case.add_book;
 
+/**
+ * Output Boundary for the Add Book use case.
+ */
 public interface AddBookOutputBoundary {
     /**
      * Prepares the success view for the Add Book use case
