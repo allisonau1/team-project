@@ -5,6 +5,7 @@ import interface_adapter.add_book.*;
 import interface_adapter.book_details.BookViewModel;
 import interface_adapter.book_details.BookViewModelListener;
 import interface_adapter.book_details.BookViewState;
+import interface_adapter.search.SearchViewModel;
 import interface_adapter.sort_bookshelf.SortBookshelfViewModel;
 
 import javax.imageio.ImageIO;
@@ -35,6 +36,7 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
     private final JLabel statusLabel = new JLabel(" ");
     private final JButton addButton = new JButton("Add to Bookshelf");
     private final JButton backButton = new JButton("← Back to Bookshelf");
+    private final JButton backSearchButton = new JButton ("← Back to Search");
 
     private Integer shownCoverId;
 
@@ -56,9 +58,11 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
         setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
         add(buildTopSection(), BorderLayout.NORTH);
-        JPanel topPanel = new JPanel(new BorderLayout()); //Return to bookshelf panel
-
-        topPanel.add(backButton, BorderLayout.NORTH);
+        JPanel topPanel = new JPanel(new BorderLayout());
+        JPanel buttonPanel = new JPanel(new FlowLayout());
+        buttonPanel.add(backButton);
+        buttonPanel.add(backSearchButton);
+        topPanel.add(buttonPanel, BorderLayout.NORTH);
         topPanel.add(buildTopSection(), BorderLayout.CENTER);
 
         add(topPanel, BorderLayout.NORTH);
@@ -77,6 +81,17 @@ public class BookDetailsView extends JPanel implements BookViewModelListener, Ad
             public void actionPerformed(ActionEvent evt) {
                 if (viewManagerModel != null) {
                     viewManagerModel.setState(SortBookshelfViewModel.VIEW_NAME);
+                    viewManagerModel.notifyViewChanged();
+                    statusLabel.setText(" ");
+                }
+            }
+        });
+
+        //Back to search: view sets back to search results
+        backSearchButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                if (viewManagerModel != null) {
+                    viewManagerModel.setState(SearchViewModel.VIEW_NAME);
                     viewManagerModel.notifyViewChanged();
                     statusLabel.setText(" ");
                 }

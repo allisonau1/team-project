@@ -1,6 +1,7 @@
 package data_access;
 
 import entity.Book;
+import entity.BookFactory;
 import entity.Bookshelf;
 import entity.Review;
 import org.json.JSONArray;
@@ -41,6 +42,7 @@ public class FileBookshelfDataAccessObject
     private static final String REVIEW = "review";
 
     private final Path filePath;
+    private final BookFactory bookFactory;
     private Bookshelf bookshelf = new Bookshelf();
 
     /**
@@ -48,10 +50,12 @@ public class FileBookshelfDataAccessObject
      * If the file does not exist, the bookshelf starts empty and the file is created on the first save.
      *
      * @param filePath the path of the JSON file to read from and write to
+     * @param bookFactory the factory used to create books loaded from the file
      * @throws IOException if the file exists but cannot be read
      */
-    public FileBookshelfDataAccessObject(String filePath) throws IOException {
+    public FileBookshelfDataAccessObject(String filePath, BookFactory bookFactory) throws IOException {
         this.filePath = Paths.get(filePath);
+        this.bookFactory = bookFactory;
         if (Files.exists(this.filePath)) {
             load();
         }
@@ -178,7 +182,7 @@ public class FileBookshelfDataAccessObject
     private Book fromJson(JSONObject json) {
         String dateAdded = stringOrNull(json, DATE_ADDED);
 
-        Book book = new Book(
+        Book book = bookFactory.create(
                 json.getString(OPEN_LIBRARY_ID),
                 stringOrNull(json, TITLE),
                 stringOrNull(json, AUTHOR),

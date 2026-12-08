@@ -26,7 +26,8 @@ public class   AddBookInteractor implements AddBookInputBoundary {
      */
     public AddBookInteractor(
             BookshelfDataAccessInterface bookshelfDataAccessObject,
-            AddBookOutputBoundary addBookPresenter, BookSearchDataAccessInterface bookSearchDataAccessObject) {
+            AddBookOutputBoundary addBookPresenter,
+            BookSearchDataAccessInterface bookSearchDataAccessObject) {
 
         this.bookshelfDataAccessObject = bookshelfDataAccessObject;
         this.addBookPresenter = addBookPresenter;

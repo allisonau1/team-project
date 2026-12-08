@@ -18,7 +18,9 @@ public class BookFactory {
 
     public Book create(String openLibraryId, String title, String author,
     Integer publicationYear, String isbn, Integer coverID){
-    if (openLibraryId == null | openLibraryId.isBlank())throw new IllegalArgumentException("Book must have open library ID");
+    if (openLibraryId == null || openLibraryId.isBlank()) {
+        throw new IllegalArgumentException("Book must have open library ID");
+    }
 
     return new Book(
             openLibraryId,

@@ -1,13 +1,10 @@
 package entity;
 
-
 /**
  * A user's rating and/or written review of a book.
  */
 public class Review{
-    /** The lowest allowed rating. */
-    public static final int MIN_RATING = 0;
-    /** The highest allowed rating. */
+    public static final int MIN_RATING = 1;
     public static final int MAX_RATING = 5;
 
     private final String openLibraryID;
